@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text Mining & Classification — Case Study · Michael Kelly Osei</title>
+<meta name="description" content="NLP & text-analytics coursework by Michael Kelly Osei — text mining in R and a KNN vs neural-network classifier.">
+<meta name="theme-color" content="#FBFBFD">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#FBFBFD;--paper2:#F2F2F6;--ink:#0B0B0E;--muted:#6B6B74;--faint:#9A9AA3;--line:#E6E6EC;--accent:#0A6CFF;--chip:#F0F0F4;
+    --knn:#C7C7D1;--nn:#0A6CFF;--sh:0 30px 70px -22px rgba(16,18,28,.25);--sans:"Inter",-apple-system,sans-serif;--mono:"JetBrains Mono",monospace;color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}::selection{background:var(--ink);color:#fff}
+  .wrap{width:100%;max-width:980px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .back{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:1.6rem 0;transition:gap .2s,color .2s}
+  .back:hover{gap:.8rem;color:var(--accent)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.03em;line-height:1.04;margin:1rem 0}
+  .lede{color:var(--muted);font-size:1.15rem;max-width:62ch}
+  .meta{margin:2rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.6rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  .meta b{color:var(--muted);font-weight:500;display:block;margin-bottom:.25rem}
+  h2{font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 .4rem}
+  .sub{color:var(--faint);font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.2rem}
+  p.body{color:var(--muted);max-width:66ch;margin-bottom:1rem}
+  .hr{height:1px;background:var(--line);margin:3rem 0}
+  .wordcloud{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);padding:2.4rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:center;line-height:1;margin:1.3rem 0}
+  .wordcloud span{font-weight:800;letter-spacing:-.02em}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.3rem 0}
+  .step{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}
+  .step .i{font-family:var(--mono);font-size:.7rem;color:var(--accent)}
+  .step h4{font-size:.95rem;font-weight:700;margin:.3rem 0 .2rem}
+  .step p{font-size:.82rem;color:var(--muted)}
+  /* accuracy bars */
+  .acc{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);padding:2rem;margin:1.3rem 0}
+  .acc .title{font-size:.9rem;font-weight:700;margin-bottom:1.3rem}
+  .bar{display:flex;align-items:center;gap:1rem;margin:.7rem 0}
+  .bar .lbl{width:130px;font-size:.9rem;font-weight:600}
+  .bar .track{flex:1;height:30px;background:var(--paper2);border-radius:8px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:.82rem;font-weight:700;font-family:var(--mono)}
+  .bar .fill.knn{width:65.9%;background:var(--knn);color:#333}
+  .bar .fill.nn{width:69.4%;background:var(--nn)}
+  .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+  .stack span{font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--chip);border-radius:7px;padding:.3rem .6rem}
+  .note{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-top:1.2rem}
+  .cta{margin:3rem 0 1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:980px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{border-top:1px solid var(--line);margin-top:3rem;padding:2rem 0 3rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  @media(max-width:680px){.steps{grid-template-columns:1fr 1fr}.bar .lbl{width:92px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Back to portfolio</a>
+  <span class="eyebrow">Case study · NLP &amp; text analytics</span>
+  <h1>Text Mining &amp; Classification</h1>
+  <p class="lede">Two pieces of text- and pattern-analytics coursework: mining meaning out of a famous speech, and comparing two models on a classification task — each written up so a non-technical reader can follow the decision.</p>
+  <div class="meta">
+    <span><b>Role</b> Analysis, modelling &amp; writing</span>
+    <span><b>Tools</b> R (tm, wordcloud) · KNN · neural nets</span>
+    <span><b>Courses</b> ALY6040 · Applied ML</span>
+    <span><b>Year</b> 2026</span>
+  </div>
+
+  <h2>Text mining — "I Have a Dream"</h2>
+  <p class="sub">R · tm · SnowballC · wordcloud · RColorBrewer</p>
+  <p class="body">A text-mining pipeline run on Martin Luther King Jr.'s speech (46 lines, 3,261 characters). The interesting work wasn't counting words — it was deciding what to throw away before the counts mean anything, and reading what the surviving words reveal about the writer's mind.</p>
+  <div class="wordcloud" aria-hidden="true">
+    <span style="font-size:3rem;color:#0A6CFF">freedom</span>
+    <span style="font-size:2.1rem;color:#13A7A0">dream</span>
+    <span style="font-size:1.5rem;color:#E0A72B">ring</span>
+    <span style="font-size:2.4rem;color:#0B0B0E">nation</span>
+    <span style="font-size:1.3rem;color:#9A9AA3">justice</span>
+    <span style="font-size:1.8rem;color:#13A7A0">today</span>
+    <span style="font-size:1.2rem;color:#6B6B74">let</span>
+    <span style="font-size:2rem;color:#0A6CFF">together</span>
+    <span style="font-size:1.4rem;color:#E0A72B">able</span>
+    <span style="font-size:1.6rem;color:#0B0B0E">every</span>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="i">01</span><h4>Load</h4><p>Pull the speech with readLines() — 46 lines.</p></div>
+    <div class="step"><span class="i">02</span><h4>Clean</h4><p>Lowercase, strip punctuation, remove stopwords.</p></div>
+    <div class="step"><span class="i">03</span><h4>Stem</h4><p>Reduce words to roots with SnowballC.</p></div>
+    <div class="step"><span class="i">04</span><h4>Visualize</h4><p>Word cloud + frequency bar chart, then interpret.</p></div>
+  </div>
+
+  <div class="hr"></div>
+  <h2>Classifier face-off — KNN vs. neural network</h2>
+  <p class="sub">42,000 samples · 45 features · 10 classes (0–9)</p>
+  <p class="body">Framed as a real decision for a school: can a model tell which handwritten digits are clear enough that a student doesn't need motor-skill support? I built two classifiers and benchmarked them on four metrics. The neural network (two hidden layers) beat KNN across the board.</p>
+  <div class="acc">
+    <div class="title">Test accuracy</div>
+    <div class="bar"><span class="lbl">KNN (K=10)</span><div class="track"><div class="fill knn">65.9%</div></div></div>
+    <div class="bar"><span class="lbl">Neural net</span><div class="track"><div class="fill nn">69.4%</div></div></div>
+  </div>
+  <p class="body">Both models struggled most with the digit 9 (F1 below 0.43). The honest recommendation: use the neural network — but understand its limits before relying on it for anything that affects a student.</p>
+  <div class="stack"><span>R</span><span>tm</span><span>wordcloud</span><span>KNN</span><span>Neural networks</span><span>Model evaluation</span><span>F1 / precision / recall</span></div>
+  <p class="note">Full write-ups (text-mining report and classification report) available on request.</p>
+
+  <div class="cta">
+    <a class="btn dark" href="../#contact">Discuss this work</a>
+    <a class="btn" href="../">All projects</a>
+  </div>
+</div>
+<footer class="wrap">© 2026 Michael Kelly Osei · Toronto, Canada</footer>
+</body>
+</html>

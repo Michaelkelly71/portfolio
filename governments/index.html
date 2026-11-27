@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Are Small Governments Better? — Case Study · Michael Kelly Osei</title>
+<meta name="description" content="A hypothesis-testing study of government size vs. social well-being across 136 countries — by Michael Kelly Osei (Group 5).">
+<meta name="theme-color" content="#FBFBFD">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#FBFBFD;--paper2:#F2F2F6;--ink:#0B0B0E;--muted:#6B6B74;--faint:#9A9AA3;--line:#E6E6EC;--accent:#0A6CFF;--chip:#F0F0F4;
+    --gold:#E0A72B;--teal:#13A7A0;--sh:0 30px 70px -22px rgba(16,18,28,.25);--sans:"Inter",-apple-system,sans-serif;--mono:"JetBrains Mono",monospace;color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}::selection{background:var(--ink);color:#fff}
+  .wrap{width:100%;max-width:980px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .back{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:1.6rem 0;transition:gap .2s,color .2s}
+  .back:hover{gap:.8rem;color:var(--accent)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.03em;line-height:1.04;margin:1rem 0}
+  .lede{color:var(--muted);font-size:1.15rem;max-width:62ch}
+  .meta{margin:2rem 0 2.6rem;display:flex;flex-wrap:wrap;gap:1.6rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  .meta b{color:var(--muted);font-weight:500;display:block;margin-bottom:.25rem}
+  h2{font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 1rem}
+  p.body{color:var(--muted);max-width:66ch;margin-bottom:1rem}
+  .hr{height:1px;background:var(--line);margin:3rem 0}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}
+  .kpi .k{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:#fff}
+  .kpi .k b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .kpi .k span{font-size:.8rem;color:var(--muted)}
+  /* box-plot style visual */
+  .chart{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--sh);padding:2rem;margin:1.5rem 0}
+  .chart .title{font-size:.9rem;font-weight:700;margin-bottom:1.4rem}
+  .box-row{display:flex;gap:2rem;align-items:flex-end;height:220px;padding:0 1rem;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .box-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.5rem}
+  .box{width:84px;border-radius:8px 8px 0 0;position:relative}
+  .box.big{background:linear-gradient(180deg,var(--gold),#f0cf85);height:46%}
+  .box.small{background:linear-gradient(180deg,var(--teal),#8fd9d5);height:58%}
+  .box .wire{position:absolute;left:50%;top:-26px;width:1.5px;height:26px;background:#bbb}
+  .box-lbl{font-size:.8rem;color:var(--muted)}
+  .box-val{font-weight:700;font-size:.95rem}
+  .pbadge{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;font-family:var(--mono);font-size:.76rem;color:var(--teal);background:rgba(19,167,160,.1);border-radius:8px;padding:.35rem .7rem}
+  .finds{display:grid;gap:1rem;margin-top:1.5rem}
+  .find{border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem;background:#fff}
+  .find .n{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .find h3{font-size:1.1rem;font-weight:700;margin:.35rem 0 .4rem}
+  .find p{color:var(--muted);font-size:.95rem}
+  .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+  .stack span{font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--chip);border-radius:7px;padding:.3rem .6rem}
+  .note{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-top:1.2rem}
+  .cta{margin:3rem 0 1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:980px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{border-top:1px solid var(--line);margin-top:3rem;padding:2rem 0 3rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  @media(max-width:680px){.kpi{grid-template-columns:1fr 1fr}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Back to portfolio</a>
+  <span class="eyebrow">Case study · Statistics · ALY6010</span>
+  <h1>Are Small Governments Better?</h1>
+  <p class="lede">A hypothesis-testing study of a question people argue about in every election: does the size of a government relate to how well its people actually live? We tested it across 136 countries — and the honest answer is more interesting than either side expects.</p>
+  <div class="meta">
+    <span><b>Role</b> Analysis, testing &amp; writing</span>
+    <span><b>Team</b> Group 5 · Michael Kelly Osei · Yuqi Wang · Justice Tetteh</span>
+    <span><b>Tools</b> R · hypothesis testing</span>
+    <span><b>Course</b> ALY6010, Northeastern</span>
+  </div>
+
+  <div class="kpi">
+    <div class="k"><b>136</b><span>countries (2011–2019)</span></div>
+    <div class="k"><b>r = 0.19</b><span>gov size ↔ wellbeing</span></div>
+    <div class="k"><b>r = 0.78</b><span>income ↔ wellbeing</span></div>
+    <div class="k"><b>p = .0042</b><span>small vs big gov</span></div>
+  </div>
+
+  <div class="chart">
+    <div class="title">Mean well-being: small vs. big government (Welch's t-test)</div>
+    <div class="box-row">
+      <div class="box-col"><div class="box big"><span class="wire"></span></div><span class="box-val">lower</span><span class="box-lbl">Big government</span></div>
+      <div class="box-col"><div class="box small"><span class="wire"></span></div><span class="box-val">5.74 (higher)</span><span class="box-lbl">Small government</span></div>
+    </div>
+    <span class="pbadge">Welch's t(125.27) = −2.92 · p = 0.0042 · statistically significant</span>
+  </div>
+
+  <h2>Three tests, one honest answer</h2>
+  <div class="finds">
+    <div class="find"><span class="n">Test 1 · vs. the global average</span><h3>Small-government countries are not exceptional</h3><p>A one-sample t-test against the global mean: t = 0.162, p = 0.871. We fail to reject the null — small-government countries sit right in the middle, not above the pack.</p></div>
+    <div class="find"><span class="n">Test 2 · head-to-head</span><h3>But they do beat big-government countries</h3><p>An independent Welch's t-test (median split, n = 68 each): small-government countries have significantly higher well-being than big-government ones (t = −2.92, p = 0.0042).</p></div>
+    <div class="find"><span class="n">Test 3 · controlling for wealth</span><h3>Is it government size, or just money?</h3><p>Because income and well-being are strongly linked (r = 0.78), we re-ran the comparison on high-income countries only (n = 23 vs 24) to separate the effect of government size from the effect of being rich.</p></div>
+  </div>
+
+  <div class="hr"></div>
+  <h2>The takeaway</h2>
+  <p class="body">The well-being of small-government countries is a <b>relative advantage, not an absolute one</b>: they are significantly better than big-government countries, but they don't stand out against the world as a whole. As the report puts it — it's like being the tallest person in a room of short people. You're not a giant; you're just taller than the others.</p>
+
+  <h2 style="margin-top:2.4rem">Method</h2>
+  <p class="body">We defined "small" and "big" government with a median split (cutoff 5.637, giving two equal groups), checked assumptions with Shapiro-Wilk and Levene's tests, and — finding non-normality and unequal variances — used Welch's t-test rather than a standard t-test. Central Limit Theorem supports inference given n = 68 per group.</p>
+  <div class="stack"><span>R</span><span>One-sample t-test</span><span>Welch's t-test</span><span>Shapiro-Wilk</span><span>Levene's test</span><span>Median split</span></div>
+  <p class="note">Limitation: correlation ≠ causation; well-being has many drivers beyond government size.</p>
+
+  <div class="cta">
+    <a class="btn dark" href="../#contact">Discuss this work</a>
+    <a class="btn" href="../">All projects</a>
+  </div>
+</div>
+<footer class="wrap">© 2026 Michael Kelly Osei · Toronto, Canada</footer>
+</body>
+</html>

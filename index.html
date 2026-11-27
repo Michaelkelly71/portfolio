@@ -123,6 +123,15 @@
   .cap h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
   .cap p{color:var(--muted);font-size:.95rem;line-height:1.7}
 
+  /* EXPERIENCE */
+  .xp{display:grid;gap:0}
+  .xrow{display:grid;grid-template-columns:140px 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+  .xrow:last-child{border-bottom:1px solid var(--line)}
+  .xrow .xw{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:.2rem}
+  .xrow h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+  .xrow p{color:var(--muted);font-size:.96rem;margin-top:.3rem;max-width:62ch}
+  @media(max-width:620px){.xrow{grid-template-columns:1fr;gap:.3rem}}
+
   /* CONTACT */
   .contact{text-align:center}
   .contact h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
@@ -171,7 +180,7 @@
       </div>
       <div class="hero-stats">
         <div class="s"><b>MPS</b>Applied Machine Intelligence</div>
-        <div class="s"><b>5+</b>shipped projects</div>
+        <div class="s"><b>6</b>projects shipped</div>
         <div class="s"><b>232</b>countries analysed</div>
       </div>
     </div>
@@ -191,7 +200,7 @@
 <!-- WORK -->
 <section class="pad" id="work">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Four projects, four problems.</h2><p>Real sites I've shipped and analytics work I've led — each links to the live product or a full case study.</p></div>
+    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Six projects, six problems.</h2><p>Real sites I've shipped and analytics work I've led — each links to the live product or a full case study.</p></div>
 
     <article class="show">
       <div class="show-txt">
@@ -241,6 +250,33 @@
       </div>
       <div class="visual"><div class="frame art"><canvas id="aiViz" aria-hidden="true"></canvas></div></div>
     </article>
+
+    <article class="show">
+      <div class="show-txt">
+        <span class="k">05 · Statistics · Group 5</span>
+        <h3>Are Small Governments Better?</h3>
+        <p>A hypothesis-testing study across 136 countries on government size and well-being — with teammate Yuqi Wang. Small-government countries beat big-government ones, but don't stand out against the world as a whole.</p>
+        <div class="metrics">
+          <div class="m"><b>136</b><span>countries</span></div>
+          <div class="m"><b>p=.004</b><span>small &gt; big gov</span></div>
+          <div class="m"><b>Welch</b><span>t-test</span></div>
+        </div>
+        <div class="chips"><span>R</span><span>Hypothesis testing</span><span>Welch t-test</span></div>
+        <a class="link" href="governments/">View case study →</a>
+      </div>
+      <div class="visual"><div class="frame art" style="background:linear-gradient(160deg,#0e2b2a,#10233a)"><canvas id="govViz" aria-hidden="true"></canvas></div></div>
+    </article>
+
+    <article class="show rev">
+      <div class="show-txt">
+        <span class="k">06 · NLP &amp; text</span>
+        <h3>Text Mining &amp; Classification</h3>
+        <p>Mining meaning from MLK's "I Have a Dream" speech in R, and a KNN-vs-neural-network face-off on a 42,000-sample classification task — the neural net won, 69.4% to 65.9%.</p>
+        <div class="chips"><span>R · tm</span><span>wordcloud</span><span>KNN</span><span>Neural nets</span></div>
+        <a class="link" href="nlp/">View case study →</a>
+      </div>
+      <div class="visual"><div class="frame art" style="background:linear-gradient(160deg,#141830,#241a3a)"><canvas id="nlpViz" aria-hidden="true"></canvas></div></div>
+    </article>
   </div>
 </section>
 
@@ -263,6 +299,19 @@
       <div class="cap"><h4>Languages</h4><p>Python · SQL · R · C++ · Java · JavaScript</p></div>
       <div class="cap"><h4>AI &amp; Machine Learning</h4><p>LLMs &amp; NLP · multi-agent (Flowise) · retrieval-augmented generation · deep learning · KNN · LSTM · recommenders</p></div>
       <div class="cap"><h4>Data &amp; craft</h4><p>Data analytics · applied statistics · modelling &amp; evaluation · HTML / CSS · React · Git</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="about pad" id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Experience</span><h2>Teaching, research &amp; building.</h2></div>
+    <div class="xp">
+      <div class="xrow"><div class="xw">2024 — 2025</div><div><h3>Faculty Assistant — Academic City University College</h3><p>Taught object-oriented programming (C++), guided and assessed students in the Computer Science &amp; Engineering department, Accra.</p></div></div>
+      <div class="xrow"><div class="xw">2023</div><div><h3>Research Assistant — Valley View University</h3><p>Contributed to machine-learning and computer-vision research and reviewed student models in the Department of Computer Science.</p></div></div>
+      <div class="xrow"><div class="xw">2022 — 2023</div><div><h3>Teaching Assistant (National Service) — Valley View University</h3><p>Taught and assessed 5–100 students across C++, Java, AI and computer vision.</p></div></div>
+      <div class="xrow"><div class="xw">2022 — 2024</div><div><h3>Computing &amp; Mathematics Teacher — The Banner School</h3><p>Taught computing, career technology and mathematics; awarded the school's Best Teacher Award (2023).</p></div></div>
     </div>
   </div>
 </section>
@@ -307,6 +356,23 @@
     var n=[[.5,.2],[.22,.48],[.5,.48],[.78,.48],[.36,.8],[.64,.8]];x.lineWidth=1.3;
     n.forEach(function(a,i){n.forEach(function(b,j){if(j>i){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.strokeStyle='rgba(120,170,255,.4)';x.stroke()}})});
     n.forEach(function(p,i){x.beginPath();x.arc(p[0]*w,p[1]*h,i===0?11:7,0,7);x.fillStyle=i===0?'#53A0FF':'#8FC0FF';x.fill();x.strokeStyle='#101830';x.lineWidth=2.5;x.stroke()});
+  })();
+
+  // Governments: small vs big gov wellbeing bars
+  (function(){var cv=document.getElementById('govViz');if(!cv)return;var dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);var w=r.width,h=r.height;
+    function bar(cx,val,col,lbl){var bw=w*.2,bh=val*(h-70),bx=cx-bw/2,by=h-40-bh;x.fillStyle=col;x.beginPath();x.roundRect(bx,by,bw,bh,8);x.fill();
+      x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,by-16);x.lineTo(cx,by);x.stroke();
+      x.fillStyle='rgba(255,255,255,.85)';x.font='600 12px Inter,sans-serif';x.textAlign='center';x.fillText(lbl,cx,h-18)}
+    bar(w*.34,.56,'#E0A72B','Big gov');bar(w*.66,.74,'#13A7A0','Small gov');
+    x.strokeStyle='rgba(255,255,255,.15)';x.lineWidth=1;x.beginPath();x.moveTo(20,h-40);x.lineTo(w-20,h-40);x.stroke();
+  })();
+
+  // NLP: accuracy bars KNN vs NN
+  (function(){var cv=document.getElementById('nlpViz');if(!cv)return;var dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);var w=r.width,h=r.height;
+    function row(y,frac,col,lbl,val){var bx=24,bw=(w-120)*frac;x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.roundRect(bx,y,w-120,22,6);x.fill();
+      x.fillStyle=col;x.beginPath();x.roundRect(bx,y,bw,22,6);x.fill();
+      x.fillStyle='rgba(255,255,255,.9)';x.font='600 12px Inter,sans-serif';x.textAlign='left';x.fillText(lbl,bx,y-8);x.textAlign='right';x.fillText(val,w-24,y+16)}
+    row(h*.38,.659,'#8FB4FF','KNN','65.9%');row(h*.68,.694,'#0A6CFF','Neural net','69.4%');
   })();
 </script>
 </body>
