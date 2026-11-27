@@ -4,153 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Michael Kelly Osei — Data &amp; AI</title>
-<meta name="description" content="Michael Kelly Osei — Data Scientist & Applied-AI Engineer in Toronto. Selected work and contact.">
-<meta name="theme-color" content="#0C0D10">
+<meta name="description" content="Michael Kelly Osei — Data Scientist & Applied-AI Engineer in Toronto. Selected work, case studies and contact.">
+<meta name="theme-color" content="#FBFBFD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  /* Dark, editorial "lab" theme — serif display, amber signal accent, full-width case-study rows */
+  /* Light Apple-grade canvas; neutral palette, colour from the real work; floating 3D mockups with cursor parallax */
   :root{
-    --bg:#0C0D10; --bg2:#101217; --panel:#15171D; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
-    --ink:#ECECEE; --muted:#9C9CA6; --faint:#6E6E78;
-    --amber:#F2A63A; --amber-2:#F2713A; --amber-soft:rgba(242,166,58,.14);
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
-    --r:16px; color-scheme:dark;
+    --paper:#FBFBFD; --paper2:#F2F2F6; --ink:#0B0B0E; --ink2:#1D1D1F; --muted:#6B6B74; --faint:#9A9AA3;
+    --line:#E6E6EC; --accent:#0A6CFF; --chip:#F0F0F4;
+    --sh-lg:0 40px 90px -20px rgba(16,18,28,.28); --sh-md:0 18px 50px -14px rgba(16,18,28,.22);
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+    color-scheme:light;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
-  ::selection{background:var(--amber);color:#1a1205}
-  .wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.3rem;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:background .2s,color .2s,transform .2s,border-color .2s}
-  .btn:hover{transform:translateY(-2px);border-color:var(--amber)}
-  .btn.solid{background:var(--amber);border-color:var(--amber);color:#1a1205}
-  .btn.solid:hover{background:var(--amber-2);border-color:var(--amber-2)}
+  ::selection{background:var(--ink);color:#fff}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:980px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.dark:hover{background:#000}
+  .link{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s}
+  .link:hover{gap:.65rem}
 
   /* NAV */
-  nav{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(251,251,253,.72);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
   nav.scrolled{border-color:var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .brand{font-family:var(--serif);font-weight:600;font-size:1.15rem;letter-spacing:.01em}
-  .brand b{color:var(--amber)}
-  .nav-right{display:flex;align-items:center;gap:1.2rem}
-  .status{display:none;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
-  .status .live{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 var(--amber-soft);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,166,58,.5)}70%{box-shadow:0 0 0 9px rgba(242,166,58,0)}100%{box-shadow:0 0 0 0 rgba(242,166,58,0)}}
-  @media(min-width:680px){.status{display:flex}}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:1rem}
+  .nav-links{display:none;gap:1.8rem;font-size:.9rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:1rem}
+  .avail{display:none;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted)}
+  .avail i{width:7px;height:7px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 0 rgba(29,185,84,.5);animation:pz 2.5s infinite}
+  @keyframes pz{70%{box-shadow:0 0 0 7px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
+  @media(min-width:800px){.nav-links{display:flex}.avail{display:flex}}
 
   /* HERO */
-  .hero{position:relative;padding:9rem 0 4.5rem;overflow:hidden}
-  #wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%;opacity:.9;pointer-events:none}
-  .hero .wrap{position:relative;z-index:2}
-  .hero .eyebrow{margin-bottom:1.6rem}
-  h1{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:.98;font-size:clamp(2.9rem,9vw,6.6rem);max-width:14ch}
-  h1 .em{font-style:italic;color:var(--amber)}
-  .role{margin-top:1.6rem;font-size:clamp(1.05rem,2.3vw,1.4rem);color:var(--ink);font-weight:500}
-  .intro{margin-top:1rem;max-width:56ch;color:var(--muted);font-size:1.06rem}
-  .hero-cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-  .hero-meta{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:1.4rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
-  .hero-meta span{display:inline-flex;gap:.5rem;align-items:center}
-  .hero-meta b{color:var(--muted);font-weight:500}
+  .hero{position:relative;padding-top:60px;overflow:hidden;background:
+      radial-gradient(900px 500px at 78% 12%, #EEF2FF, transparent 60%),
+      radial-gradient(700px 500px at 10% 90%, #FFF4EC, transparent 55%), var(--paper)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;min-height:calc(100vh - 60px);padding:3rem 0 4rem}
+  .hero-copy{position:relative;z-index:3}
+  h1{font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.7rem,6vw,4.7rem);margin:1.3rem 0 0}
+  .hero-copy .sub{margin-top:1.4rem;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:40ch;font-weight:450}
+  .hero-copy .sub b{color:var(--ink);font-weight:600}
+  .hero-cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.7rem}
+  .hero-stats{margin-top:2.4rem;display:flex;gap:2rem;flex-wrap:wrap}
+  .hero-stats .s{font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  .hero-stats .s b{display:block;font-family:var(--sans);font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:.1rem}
 
-  /* generic section */
+  /* 3D scene */
+  .scene{position:relative;height:460px;perspective:1600px;z-index:2}
+  .deck3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+  .card3d{position:absolute;border-radius:14px;background:#fff;box-shadow:var(--sh-lg);overflow:hidden;border:1px solid rgba(0,0,0,.05);will-change:transform}
+  .card3d .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 11px;background:#F3F3F5;border-bottom:1px solid var(--line)}
+  .card3d .bar i{width:9px;height:9px;border-radius:50%;background:#D7D7DE;display:block}
+  .card3d .bar .u{margin-left:10px;height:13px;flex:1;border-radius:4px;background:#E5E5EC;max-width:160px}
+  .card3d img{width:100%;display:block}
+  .c-joe{width:62%;top:6%;left:0;transform:translateZ(60px) rotateY(10deg) rotateX(3deg)}
+  .c-maple{width:50%;top:40%;right:-2%;transform:translateZ(110px) rotateY(-8deg) rotateX(2deg)}
+  .c-deck{width:40%;bottom:-2%;left:10%;transform:translateZ(20px) rotateY(6deg) rotateX(4deg)}
+  .c-deck img{aspect-ratio:16/9;object-fit:cover}
+  .badge{position:absolute;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-md);padding:.6rem .8rem;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+  .badge .g{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#0A6CFF,#53A0FF);display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700}
+  .b-live{top:2%;right:8%}
+  .b-stack{bottom:10%;right:4%;font-family:var(--mono);font-weight:500;font-size:.74rem;color:var(--muted)}
+
+  /* SECTIONS */
   section{position:relative}
-  .pad{padding:5.5rem 0}
-  .sec-top{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
-  .sec-top h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em}
-  .sec-top .idx{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
+  .pad{padding:6rem 0}
+  .sec-head{max-width:46ch;margin-bottom:3.5rem}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:.8rem}
+  .sec-head p{color:var(--muted);margin-top:.8rem;font-size:1.08rem}
 
-  /* WORK — alternating case-study rows */
-  .case{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:center;padding:3rem 0;border-top:1px solid var(--line)}
-  .case:first-of-type{border-top:none;padding-top:0}
-  .case .txt .num{font-family:var(--mono);font-size:.78rem;color:var(--faint)}
-  .case .txt h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.01em;margin:.5rem 0 .8rem;line-height:1.08}
-  .case .txt p{color:var(--muted);max-width:46ch}
-  .stack{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.4rem}
-  .stack span{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:.25rem .55rem}
-  .case .txt .go{margin-top:1.4rem;display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--amber);border-bottom:1px solid transparent;transition:gap .2s,border-color .2s;padding-bottom:2px}
-  .case .txt .go:hover{gap:.8rem;border-color:var(--amber)}
-  .case.rev .txt{order:2}
-  /* framed visual */
-  .frame{border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);box-shadow:0 30px 70px rgba(0,0,0,.45);transform:perspective(1400px) rotateY(-4deg);transition:transform .4s}
-  .case.rev .frame{transform:perspective(1400px) rotateY(4deg)}
-  .frame:hover{transform:perspective(1400px) rotateY(0)}
-  .frame .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#0f1013;border-bottom:1px solid var(--line)}
-  .frame .bar i{width:10px;height:10px;border-radius:50%;background:#30323a;display:block}
-  .frame img{width:100%;height:auto;display:block}
-  .viz{aspect-ratio:16/10;width:100%;display:block}
-  .frame.art{background:linear-gradient(160deg,#16181f,#101217)}
+  /* SHOWCASE rows */
+  .show{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:3.5rem 0}
+  .show + .show{border-top:1px solid var(--line)}
+  .show.rev .show-txt{order:2}
+  .show-txt .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .show-txt h3{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin:.6rem 0 .9rem;line-height:1.08}
+  .show-txt p{color:var(--muted);font-size:1.04rem;max-width:44ch}
+  .metrics{display:flex;gap:1.8rem;flex-wrap:wrap;margin:1.5rem 0}
+  .metrics .m b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .metrics .m span{font-size:.82rem;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0 1.6rem}
+  .chips span{font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--chip);border-radius:7px;padding:.3rem .6rem}
+  /* framed visual with 3D tilt */
+  .visual{perspective:1500px}
+  .frame{border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--sh-lg);border:1px solid rgba(0,0,0,.05);transform:rotateY(-6deg) rotateX(3deg);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .show.rev .frame{transform:rotateY(6deg) rotateX(3deg)}
+  .visual:hover .frame{transform:rotateY(0) rotateX(0) scale(1.015)}
+  .frame .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#F3F3F5;border-bottom:1px solid var(--line)}
+  .frame .bar i{width:10px;height:10px;border-radius:50%;background:#D7D7DE;display:block}
+  .frame .bar .u{margin-left:12px;height:15px;border-radius:5px;background:#E5E5EC;flex:1;max-width:220px}
+  .frame img{width:100%;display:block}
+  .frame.deck img{aspect-ratio:16/9;object-fit:cover}
+  .frame.art{aspect-ratio:16/10;background:linear-gradient(160deg,#101830,#1a2342);display:block}
+  .frame.art canvas{width:100%;height:100%;display:block}
+
+  /* ABOUT */
+  .about{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-in{display:grid;grid-template-columns:auto 1fr;gap:3rem}
+  .about-in .lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:.4rem}
+  .about-in .big{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;max-width:26ch}
+  .about-in .big em{font-style:normal;color:var(--accent)}
+  .about-in .p{color:var(--muted);font-size:1.04rem;margin-top:1.3rem;max-width:58ch}
 
   /* CAPABILITIES */
   .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-  .cap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
-  .cap h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem}
-  .cap ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
-  .cap li{color:var(--muted);font-size:.95rem;display:flex;gap:.6rem}
-  .cap li::before{content:"—";color:var(--faint)}
-
-  /* ABOUT strip */
-  .about{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start}
-  .about .label{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:.5rem}
-  .about p{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,3vw,1.9rem);line-height:1.4;letter-spacing:-.01em;max-width:24ch}
-  .about p em{color:var(--amber);font-style:italic}
-  .about .sub{font-family:var(--sans);font-size:1.02rem;line-height:1.6;color:var(--muted);max-width:56ch;margin-top:1.4rem}
+  .cap{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:#fff}
+  .cap h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+  .cap p{color:var(--muted);font-size:.95rem;line-height:1.7}
 
   /* CONTACT */
-  .contact{text-align:center;border-top:1px solid var(--line)}
-  .contact h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,8vw,5.2rem);letter-spacing:-.02em;line-height:1}
-  .contact h2 em{font-style:italic;color:var(--amber)}
-  .contact p{color:var(--muted);margin-top:1.2rem;font-size:1.08rem}
-  .contact .row{margin-top:2.2rem;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
-  .mail{margin-top:1.6rem;display:inline-flex;gap:.5rem;align-items:center;font-family:var(--mono);font-size:.92rem;color:var(--muted)}
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+  .contact p{color:var(--muted);margin-top:1.1rem;font-size:1.1rem}
+  .contact .row{margin-top:2rem;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+  .mail{margin-top:1.5rem;display:inline-flex;gap:.5rem;align-items:center;font-family:var(--mono);font-size:.9rem;color:var(--muted)}
   .mail code{color:var(--ink)}
-  .copy{cursor:pointer;background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:.3rem .6rem;font-family:var(--mono);font-size:.78rem}
-  .copy:hover{border-color:var(--amber)}
-  footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;font-family:var(--mono);font-size:.76rem;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .copy{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem;font-family:var(--mono);font-size:.78rem}
+  .copy:hover{border-color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:2.2rem 0 3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--faint);font-family:var(--mono);font-size:.78rem}
 
-  @media(max-width:780px){
-    .case{grid-template-columns:1fr;gap:1.6rem;padding:2.6rem 0}
-    .case.rev .txt{order:0}
-    .frame,.case.rev .frame{transform:none}
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr;min-height:auto;padding-top:2rem}
+    .scene{height:360px;margin-top:1rem;order:2}
+    .show{grid-template-columns:1fr;gap:1.8rem;padding:3rem 0}
+    .show.rev .show-txt{order:0}
+    .frame,.show.rev .frame{transform:none}
     .caps{grid-template-columns:1fr}
-    .about{grid-template-columns:1fr;gap:1rem}
+    .about-in{grid-template-columns:1fr;gap:1rem}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
-  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+  @media(max-width:520px){.c-joe{width:76%}.c-maple{width:62%}.c-deck{width:52%}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.deck3d{transform:none!important}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap nav-in">
-  <a class="brand" href="#top">Michael<b>.</b>Osei</a>
+  <a class="brand" href="#top">Michael Kelly Osei</a>
+  <div class="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <div class="nav-right">
-    <span class="status"><span class="live"></span> Available for work</span>
-    <a class="btn" href="#contact">Get in touch</a>
+    <span class="avail"><i></i> Available for work</span>
+    <a class="btn dark" href="#contact">Get in touch</a>
   </div>
 </div></nav>
 
 <header class="hero" id="top">
-  <canvas id="wave" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="eyebrow">Data Scientist · Applied AI · Toronto</p>
-    <h1>I turn data into <span class="em">decisions</span>.</h1>
-    <p class="role">Michael Kelly Osei — building practical AI, from models to multi-agent systems.</p>
-    <p class="intro">Finishing an MPS in Data Analytics (Applied Machine Intelligence) at Northeastern University. I work across the full analytics cycle in Python and SQL, classical ML, and hands-on applied-AI builds.</p>
-    <div class="hero-cta">
-      <a class="btn solid" href="#work">View selected work</a>
-      <a class="btn" href="https://github.com/Michaelkelly71" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">Data Scientist · Applied-AI Engineer · Toronto</span>
+      <h1>I turn data into decisions &amp; things people use.</h1>
+      <p class="sub">I'm <b>Michael Kelly Osei</b> — I build practical AI and clean data products, from machine-learning models to multi-agent systems and the sites around them.</p>
+      <div class="hero-cta">
+        <a class="btn dark" href="#work">See selected work</a>
+        <a class="btn" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>MPS</b>Applied Machine Intelligence</div>
+        <div class="s"><b>5+</b>shipped projects</div>
+        <div class="s"><b>232</b>countries analysed</div>
+      </div>
     </div>
-    <div class="hero-meta">
-      <span><b>Based in</b> Brampton · GTA</span>
-      <span><b>Focus</b> LLMs · RAG · Agents · Analytics</span>
-      <span><b>Status</b> Open to roles in Canada</span>
+
+    <div class="scene" id="scene">
+      <div class="deck3d" id="deck3d">
+        <div class="card3d c-joe"><div class="bar"><i></i><i></i><i></i><span class="u"></span></div><img src="images/joefoods.png" alt="Uncle Joe Foods website"></div>
+        <div class="card3d c-maple"><div class="bar"><i></i><i></i><i></i><span class="u"></span></div><img src="images/maplemen.png" alt="Maple Men website"></div>
+        <div class="card3d c-deck"><img src="images/migration-deck.png" alt="Global Migration Patterns deck"></div>
+      </div>
+      <div class="badge b-live"><span class="g">M</span> Available for new roles</div>
+      <div class="badge b-stack">Python · SQL · LLMs · R</div>
     </div>
   </div>
 </header>
@@ -158,61 +191,66 @@
 <!-- WORK -->
 <section class="pad" id="work">
   <div class="wrap">
-    <div class="sec-top"><span class="idx">01</span><h2>Selected work</h2></div>
+    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Four projects, four problems.</h2><p>Real sites I've shipped and analytics work I've led — each links to the live product or a full case study.</p></div>
 
-    <article class="case">
-      <div class="txt">
-        <span class="num">Project 01 · Web</span>
+    <article class="show">
+      <div class="show-txt">
+        <span class="k">01 · Live website</span>
         <h3>Uncle Joe Foods</h3>
         <p>A multi-page brand site for a West-African food company — home, products, gallery, partnership and contact — designed and built from scratch.</p>
-        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a class="go" href="https://github.com/Michaelkelly71/UncleJoeFoods" target="_blank" rel="noopener">View code →</a>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="link" href="joe-foods/" target="_blank" rel="noopener">Visit live site →</a>
       </div>
-      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="images/joefoods.png" alt="Uncle Joe Foods website"></div>
+      <div class="visual"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="u"></span></div><img src="images/joefoods.png" alt="Uncle Joe Foods"></div></div>
     </article>
 
-    <article class="case rev">
-      <div class="txt">
-        <span class="num">Project 02 · Web</span>
+    <article class="show rev">
+      <div class="show-txt">
+        <span class="k">02 · Live website</span>
         <h3>Maple Men</h3>
-        <p>A site for a Toronto a&nbsp;cappella ensemble, with a Firebase-backed booking flow and a performance-focused dark aesthetic.</p>
-        <div class="stack"><span>HTML</span><span>CSS</span><span>Firebase</span></div>
-        <a class="go" href="https://github.com/Michaelkelly71/Maple-Men" target="_blank" rel="noopener">View code →</a>
+        <p>A site for a Toronto a&nbsp;cappella ensemble with a Firebase-backed booking flow and a performance-focused dark aesthetic.</p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>Firebase</span></div>
+        <a class="link" href="maple-men/" target="_blank" rel="noopener">Visit live site →</a>
       </div>
-      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="images/maplemen.png" alt="Maple Men website"></div>
+      <div class="visual"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="u"></span></div><img src="images/maplemen.png" alt="Maple Men"></div></div>
     </article>
 
-    <article class="case">
-      <div class="txt">
-        <span class="num">Project 03 · AI</span>
-        <h3>Applied AI — Agentic Workflows</h3>
-        <p>Flowise builds: a Bayesian insurance fraud-risk triage pairing LLM evidence extraction with a Bayesian risk model and human review, a document RAG assistant, and a multi-agent ticketing router.</p>
-        <div class="stack"><span>LLMs</span><span>Multi-Agent</span><span>RAG</span><span>Flowise</span></div>
-        <a class="go" href="https://github.com/Michaelkelly71/Applied-Artificial-Intelligence" target="_blank" rel="noopener">View code →</a>
+    <article class="show">
+      <div class="show-txt">
+        <span class="k">03 · Analytics · Group 6</span>
+        <h3>Global Migration Patterns</h3>
+        <p>An intermediate-analytics study of what drives migration across 232 countries (1990–2024) — ANOVA, regression and a logistic model, turned into decision-ready recommendations.</p>
+        <div class="metrics">
+          <div class="m"><b>232</b><span>countries · 34 yrs</span></div>
+          <div class="m"><b>~78%</b><span>classification accuracy</span></div>
+          <div class="m"><b>R²≈.25</b><span>GDP as top driver</span></div>
+        </div>
+        <div class="chips"><span>R</span><span>ANOVA</span><span>Regression</span><span>Logistic</span></div>
+        <a class="link" href="migration/">View case study →</a>
       </div>
-      <div class="frame art"><canvas class="viz" id="agentViz" aria-hidden="true"></canvas></div>
+      <div class="visual"><div class="frame deck"><img src="images/migration-deck.png" alt="Global Migration Patterns deck"></div></div>
     </article>
 
-    <article class="case rev">
-      <div class="txt">
-        <span class="num">Project 04 · Data</span>
-        <h3>Migration Analysis</h3>
-        <p>An analysis in R exploring the why, when and where of human migration — turning raw data into clear, communicable insight on movement patterns.</p>
-        <div class="stack"><span>R</span><span>Data Analysis</span><span>Visualization</span></div>
-        <a class="go" href="https://github.com/Michaelkelly71/Migration_Analysis_NU" target="_blank" rel="noopener">View code →</a>
+    <article class="show rev">
+      <div class="show-txt">
+        <span class="k">04 · Applied AI</span>
+        <h3>Agentic Workflows</h3>
+        <p>Working AI prototypes in Flowise — a Bayesian fraud-risk triage with human review, a document RAG assistant, and a multi-agent ticketing router.</p>
+        <div class="chips"><span>LLMs</span><span>Multi-Agent</span><span>RAG</span><span>Flowise</span></div>
+        <a class="link" href="applied-ai/">View case study →</a>
       </div>
-      <div class="frame art"><canvas class="viz" id="dataViz" aria-hidden="true"></canvas></div>
+      <div class="visual"><div class="frame art"><canvas id="aiViz" aria-hidden="true"></canvas></div></div>
     </article>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section class="pad" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap about">
-    <div class="label">02 / About</div>
+<section class="about pad" id="about">
+  <div class="wrap about-in">
+    <div class="lbl">About</div>
     <div>
-      <p>I like problems where <em>careful modelling</em> meets <em>clear communication</em>.</p>
-      <p class="sub">A data &amp; AI practitioner with a computer-science foundation and several years teaching programming, AI and computer vision. My undergraduate research built a heterogeneous KNN + LSTM recommender; my recent work focuses on LLM, retrieval-augmented and multi-agent systems. Comfortable explaining technical findings to both technical and non-technical audiences.</p>
+      <p class="big">I like problems where <em>careful modelling</em> meets <em>clear communication</em>.</p>
+      <p class="p">A data &amp; AI practitioner finishing an MPS in Data Analytics (Applied Machine Intelligence) at Northeastern University, Toronto, with a computer-science foundation and years teaching programming, AI and computer vision. I work the full analytics cycle in Python, SQL and R, build classical ML and applied-AI systems, and care about making technical results legible to the people who act on them.</p>
     </div>
   </div>
 </section>
@@ -220,11 +258,11 @@
 <!-- CAPABILITIES -->
 <section class="pad">
   <div class="wrap">
-    <div class="sec-top"><span class="idx">03</span><h2>Capabilities</h2></div>
+    <div class="sec-head"><span class="eyebrow">Capabilities</span><h2>What I work with.</h2></div>
     <div class="caps">
-      <div class="cap"><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>R</li><li>C++ · Java</li><li>JavaScript</li></ul></div>
-      <div class="cap"><h4>AI &amp; Machine Learning</h4><ul><li>LLMs &amp; NLP</li><li>Multi-agent (Flowise)</li><li>Retrieval-Augmented Generation</li><li>Deep learning</li><li>KNN · LSTM · recommenders</li></ul></div>
-      <div class="cap"><h4>Data &amp; Craft</h4><ul><li>Data analytics</li><li>Applied statistics</li><li>Modelling &amp; evaluation</li><li>HTML / CSS · React</li><li>Git</li></ul></div>
+      <div class="cap"><h4>Languages</h4><p>Python · SQL · R · C++ · Java · JavaScript</p></div>
+      <div class="cap"><h4>AI &amp; Machine Learning</h4><p>LLMs &amp; NLP · multi-agent (Flowise) · retrieval-augmented generation · deep learning · KNN · LSTM · recommenders</p></div>
+      <div class="cap"><h4>Data &amp; craft</h4><p>Data analytics · applied statistics · modelling &amp; evaluation · HTML / CSS · React · Git</p></div>
     </div>
   </div>
 </section>
@@ -232,73 +270,43 @@
 <!-- CONTACT -->
 <section class="pad contact" id="contact">
   <div class="wrap">
-    <span class="eyebrow">04 / Contact</span>
-    <h2 style="margin-top:1rem">Let's build<br>something <em>intelligent</em>.</h2>
+    <span class="eyebrow">Contact</span>
+    <h2 style="margin-top:1rem">Let's build something.</h2>
     <p>Open to data scientist, ML and applied-AI roles across Canada.</p>
     <div class="row">
-      <a class="btn solid" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn dark" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="btn" href="https://github.com/Michaelkelly71" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="mail"><code id="email">michaelkellyosei@gmail.com</code><button class="copy" id="copyBtn">Copy</button></div>
   </div>
 </section>
 
-<footer class="wrap">
-  <span>© 2026 Michael Kelly Osei</span>
-  <span>Built in Toronto, Canada</span>
-</footer>
+<footer class="wrap"><span>© 2026 Michael Kelly Osei</span><span>Built in Toronto, Canada</span></footer>
 
 <script>
   var nav=document.getElementById('nav');
   addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
 
+  // cursor parallax on the 3D hero stack
+  (function(){
+    var scene=document.getElementById('scene'),deck=document.getElementById('deck3d');
+    if(!scene||!deck||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches)return;
+    var tx=0,ty=0,cx=0,cy=0,raf;
+    scene.addEventListener('mousemove',function(e){var r=scene.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5);if(!raf)loop()});
+    scene.addEventListener('mouseleave',function(){tx=0;ty=0});
+    function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;deck.style.transform='rotateY('+(cx*10)+'deg) rotateX('+(-cy*8)+'deg)';if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(loop)}else{raf=null}}
+  })();
+
+  // copy email
   var cb=document.getElementById('copyBtn');
-  cb.addEventListener('click',function(){
-    var t=document.getElementById('email').textContent.trim(),done=function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy'},1500)};
-    try{navigator.clipboard.writeText(t).then(done,function(){var r=document.createRange();r.selectNode(document.getElementById('email'));getSelection().removeAllRanges();getSelection().addRange(r);done()})}catch(e){done()}
-  });
+  cb.addEventListener('click',function(){var t=document.getElementById('email').textContent.trim(),d=function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy'},1500)};
+    try{navigator.clipboard.writeText(t).then(d,function(){var r=document.createRange();r.selectNode(document.getElementById('email'));getSelection().removeAllRanges();getSelection().addRange(r);d()})}catch(e){d()}});
 
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fit(cv){var d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*d;cv.height=r.height*d;var x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x:x,w:r.width,h:r.height}}
-
-  // Hero signal waveform — layered drifting sine waves (data/signal motif)
-  (function(){
-    var cv=document.getElementById('wave');if(!cv)return;var o,raf,t=0;
-    function setup(){o=fit(cv)}
-    setup();
-    var waves=[{a:.55,f:1.1,s:.016,o:.5,c:'#F2A63A'},{a:.42,f:1.7,s:.021,o:.32,c:'#F2713A'},{a:.7,f:.7,s:.011,o:.18,c:'#F2A63A'}];
-    function draw(){
-      var x=o.x,w=o.w,h=o.h;x.clearRect(0,0,w,h);
-      waves.forEach(function(wv,k){
-        x.beginPath();
-        for(var i=0;i<=w;i+=6){
-          var y=h*0.62 + Math.sin(i*0.006*wv.f + t*wv.s + k)*h*0.16*wv.a + Math.sin(i*0.013 + t*wv.s*1.5)*h*0.05;
-          i?x.lineTo(i,y):x.moveTo(i,y);
-        }
-        x.strokeStyle=wv.c;x.globalAlpha=wv.o;x.lineWidth=1.5;x.stroke();
-      });
-      x.globalAlpha=1;
-      if(!reduce){t+=1;raf=requestAnimationFrame(draw)}
-    }
-    draw();
-    var to;addEventListener('resize',function(){clearTimeout(to);to=setTimeout(function(){if(raf)cancelAnimationFrame(raf);setup();draw()},200)});
-  })();
-
-  // Agent graph (project 03)
-  (function(){
-    var cv=document.getElementById('agentViz');if(!cv)return;var o=fit(cv),x=o.x,w=o.w,h=o.h;
-    var n=[[.5,.2],[.24,.45],[.76,.45],[.38,.78],[.62,.78],[.5,.5]];
-    x.clearRect(0,0,w,h);x.lineWidth=1.3;
-    n.forEach(function(a,i){n.forEach(function(b,j){if(j>i){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.strokeStyle='rgba(242,166,58,.35)';x.stroke()}})});
-    n.forEach(function(p,i){x.beginPath();x.arc(p[0]*w,p[1]*h,i===0?10:6.5,0,7);x.fillStyle=i===0?'#F2A63A':'#F2713A';x.fill();x.strokeStyle='#0C0D10';x.lineWidth=2.5;x.stroke()});
-  })();
-
-  // Data bars + trend (project 04)
-  (function(){
-    var cv=document.getElementById('dataViz');if(!cv)return;var o=fit(cv),x=o.x,w=o.w,h=o.h;
-    var v=[.32,.5,.42,.66,.5,.8,.62,.9,.72,.84,.7,.95];x.clearRect(0,0,w,h);var bw=w/v.length;
-    v.forEach(function(d,i){var bh=d*(h-50);var g=x.createLinearGradient(0,h-bh,0,h);g.addColorStop(0,'rgba(242,166,58,.9)');g.addColorStop(1,'rgba(242,113,58,.25)');x.fillStyle=g;var px=i*bw+bw*.22,pw=bw*.56;x.beginPath();x.roundRect(px,h-bh-16,pw,bh,4);x.fill()});
-    x.strokeStyle='#F2A63A';x.lineWidth=2;x.beginPath();v.forEach(function(d,i){var cx=i*bw+bw*.5,cy=h-d*(h-50)-16-6;i?x.lineTo(cx,cy):x.moveTo(cx,cy)});x.stroke();
+  // Applied-AI agent graph
+  (function(){var cv=document.getElementById('aiViz');if(!cv)return;var dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);var w=r.width,h=r.height;
+    var n=[[.5,.2],[.22,.48],[.5,.48],[.78,.48],[.36,.8],[.64,.8]];x.lineWidth=1.3;
+    n.forEach(function(a,i){n.forEach(function(b,j){if(j>i){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.strokeStyle='rgba(120,170,255,.4)';x.stroke()}})});
+    n.forEach(function(p,i){x.beginPath();x.arc(p[0]*w,p[1]*h,i===0?11:7,0,7);x.fillStyle=i===0?'#53A0FF':'#8FC0FF';x.fill();x.strokeStyle='#101830';x.lineWidth=2.5;x.stroke()});
   })();
 </script>
 </body>

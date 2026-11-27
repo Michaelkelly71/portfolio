@@ -1,0 +1,520 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uncle Joe Foods  |  Premium African Yam Products</title>
+  <meta name="description" content="Uncle Joe Foods delivers premium African yam products (Uncle Joe's Yam Fries a) straight to your door." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="images/logo-nav.webp" />
+  <link rel="alternate icon" type="image/jpeg" href="images/logo-nav.jpg" />
+  <link rel="apple-touch-icon" href="images/logo.jpg" />
+
+  <!-- Preload hero image (above-the-fold) -->
+  <link rel="preload" as="image" href="images/hero-yam.webp" type="image/webp" fetchpriority="high" />
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Uncle Joe Foods | Premium African Yam Products" />
+  <meta property="og:description" content="Premium African yam products delivered fresh. Yam Fries and Yam Slices." />
+  <meta property="og:image" content="images/banner-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2e7d32" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (icons) -->
+
+
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+
+  <!-- ════════════════════ HEADER ════════════════════ -->
+  <header class="site-header">
+    <div class="container nav-inner">
+
+      <a href="index.html" class="nav-logo" aria-label="Uncle Joe Foods Home">
+        <picture>
+          <source srcset="images/logo-nav.webp" type="image/webp" />
+          <img src="images/logo-nav.jpg" alt="Uncle Joe Foods Logo" width="80" height="96" decoding="async" />
+        </picture>
+        <span class="nav-logo-text">Uncle Joe Foods</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="partner.html">Partner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="gallery.html" class="btn btn-primary">Gallery</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ════════════════════ HERO (split — product + copy) ════════════════════ -->
+  <section class="hero" id="hero" aria-label="Hero banner">
+
+    <span class="hero-leaf hero-leaf--tr" aria-hidden="true"></span>
+    <span class="hero-leaf hero-leaf--bl" aria-hidden="true"></span>
+
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-figure reveal" id="heroVisual">
+          <div class="hero-figure-ring" aria-hidden="true"></div>
+          <picture>
+            <source srcset="images/hero-yam.webp" type="image/webp" />
+            <img src="images/hero-yam.jpg"
+                 alt="Fresh Ghanaian yam — whole tuber, slices, and diced cubes on a wooden board"
+                 width="560" height="560" decoding="async" fetchpriority="high" />
+          </picture>
+        </div>
+
+        <div class="hero-content reveal">
+          <span class="hero-sprig" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 22 C 14 18, 28 14, 44 4"/>
+              <path d="M30 11 q 3 -7 11 -7"/>
+              <path d="M20 15 q 3 -6 10 -6"/>
+              <path d="M11 19 q 3 -6 10 -6"/>
+            </svg>
+          </span>
+          <span class="eyebrow">Best Quality Products</span>
+          <h1 class="display-1">Premium African<br/><em>Pona Yam</em>&nbsp;the way<br/>Ghana intended.</h1>
+          <p>
+            When you think of pure, wholesome, authentic West African yam,
+            think Uncle Joe Foods. Frozen-fresh fries and slices.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-primary btn-magnetic">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              Check it out
+            </a>
+            <a href="contact.html" class="btn btn-ghost btn-magnetic">
+              Get in touch
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ════════════════════ MARQUEE ════════════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Premium Ghana Pona Yam <span class="dot">·</span> Frozen-Fresh <span class="dot">·</span> Authentic <span class="dot">·</span> Family-Owned <span class="dot">·</span> Premium Ghana Pona Yam <span class="dot">·</span> Frozen-Fresh <span class="dot">·</span> Authentic <span class="dot">·</span> Family-Owned <span class="dot">·</span>&nbsp;</span>
+      <span>Premium Ghana Pona Yam <span class="dot">·</span> Frozen-Fresh <span class="dot">·</span> Authentic <span class="dot">·</span> Family-Owned <span class="dot">·</span> Premium Ghana Pona Yam <span class="dot">·</span> Frozen-Fresh <span class="dot">·</span> Authentic <span class="dot">·</span> Family-Owned <span class="dot">·</span>&nbsp;</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════ FEATURES ════════════════════ -->
+  <section class="section section--light" aria-labelledby="features-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2 id="features-heading">Quality You Can Taste &amp; Trust</h2>
+        <p>We take pride in sourcing the finest yams and preparing them with traditional care.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card feature-card--green reveal">
+          <div class="feature-card__top">
+            <h3>100% Natural</h3>
+            <span class="feature-card__sub">Pure &amp; wholesome</span>
+            <div class="feature-card__icon">
+              <picture>
+                <source srcset="images/icon-natural.webp" type="image/webp" />
+                <img src="images/icon-natural.jpg" alt="Fresh green leaf" width="104" height="104" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="feature-card__body">
+            <p>No artificial preservatives. Just pure, wholesome African yam as nature intended.</p>
+          </div>
+        </article>
+
+        <article class="feature-card feature-card--terra reveal">
+          <div class="feature-card__top">
+            <h3>Fast Delivery</h3>
+            <span class="feature-card__sub">Frozen-fresh, on time</span>
+            <div class="feature-card__icon">
+              <picture>
+                <source srcset="images/icon-delivery.webp" type="image/webp" />
+                <img src="images/icon-delivery.jpg" alt="Delivery truck" width="104" height="104" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="feature-card__body">
+            <p>Frozen and packed to preserve freshness, delivered quickly to your door.</p>
+          </div>
+        </article>
+
+        <article class="feature-card feature-card--gold reveal">
+          <div class="feature-card__top">
+            <h3>Authentic West African</h3>
+            <span class="feature-card__sub">Direct from Ghana</span>
+            <div class="feature-card__icon">
+              <picture>
+                <source srcset="images/icon-authentic.webp" type="image/webp" />
+                <img src="images/icon-authentic.jpg" alt="Globe showing Africa" width="104" height="104" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="feature-card__body">
+            <p>Sourced directly from Ghana. Real yams with real flavour, every time.</p>
+          </div>
+        </article>
+
+        <article class="feature-card feature-card--forest reveal">
+          <div class="feature-card__top">
+            <h3>Premium Quality</h3>
+            <span class="feature-card__sub">Inspected, every batch</span>
+            <div class="feature-card__icon">
+              <picture>
+                <source srcset="images/icon-quality.webp" type="image/webp" />
+                <img src="images/icon-quality.jpg" alt="Premium yam on a stone pedestal" width="104" height="104" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </div>
+          <div class="feature-card__body">
+            <p>Every batch is carefully inspected and prepared to the highest food-safety standards.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ PRODUCT OFFERINGS & BENEFITS ════════════════════ -->
+  <section class="section section--benefits" aria-labelledby="benefits-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="eyebrow">Why Our Products</span>
+        <h2 id="benefits-heading">Built for Quality, Convenience &amp; Value</h2>
+        <p>Uncle Joe Foods products are designed to make cooking authentic African yam easy, without sacrificing taste or quality.</p>
+      </div>
+
+      <div class="glass-row">
+
+        <div class="glass" data-text="Reliable Supply" style="--r:-15;">
+          <span class="glass__emoji" aria-hidden="true">📦</span>
+          <p class="glass__desc">Consistent availability across all seasons. Cold-chain supply keeps premium yam in stock year-round.</p>
+        </div>
+
+        <div class="glass" data-text="Consistency" style="--r:-5;">
+          <span class="glass__emoji" aria-hidden="true">✅</span>
+          <p class="glass__desc">Dependable quality every order. Portion control means no waste and predictable yields.</p>
+        </div>
+
+        <div class="glass" data-text="Less Prep Time" style="--r:5;">
+          <span class="glass__emoji" aria-hidden="true">⏱️</span>
+          <p class="glass__desc">Pre-peeled, pre-cut, quickly frozen at source. Straight from freezer to cooker.</p>
+        </div>
+
+        <div class="glass" data-text="Long Shelf Life" style="--r:15;">
+          <span class="glass__emoji" aria-hidden="true">❄️</span>
+          <p class="glass__desc">Frozen packaging extends shelf life, reducing spoilage and cutting food costs.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ FEATURED PRODUCTS ════════════════════ -->
+  <section class="section" aria-labelledby="products-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="eyebrow">Our Products</span>
+        <h2 id="products-heading">Fresh from Farm to Your Table</h2>
+        <p>Explore our range of premium African yam products, available in convenient sizes.</p>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Bento 1 (large) -->
+        <a href="contact.html" class="bento-card bento-card--lg reveal">
+          <picture>
+            <source srcset="images/yam-fries-styled.webp" type="image/webp" />
+            <img src="images/yam-fries-styled.jpg" alt="African Yam Fries" width="1600" height="1077" loading="lazy" decoding="async" />
+          </picture>
+          <span class="bento-card__badge">Bestseller</span>
+          <div class="bento-card__body">
+            <p class="bento-card__category">Yam Fries</p>
+            <h3>Uncle Joe's Yam Fries.<br/>Crispy, golden, ready.</h3>
+            <span class="bento-card__cta">Enquire <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Bento 2 (wide) -->
+        <a href="contact.html" class="bento-card reveal">
+          <picture>
+            <source srcset="images/yam-slices-styled.webp" type="image/webp" />
+            <img src="images/yam-slices-styled.jpg" alt="African Yam Slices" width="1600" height="1046" loading="lazy" decoding="async" />
+          </picture>
+          <span class="bento-card__badge">Popular</span>
+          <div class="bento-card__body">
+            <p class="bento-card__category">Yam Slices</p>
+            <h3>Uncle Joe's Yam Slices</h3>
+            <span class="bento-card__cta">Enquire <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Bento 3 -->
+        <a href="contact.html" class="bento-card reveal">
+          <picture>
+            <source srcset="images/fresh-ghana-yam.webp" type="image/webp" />
+            <img src="images/fresh-ghana-yam.jpg" alt="Freshly Frozen Pona Yam" width="1200" height="675" loading="lazy" decoding="async" />
+          </picture>
+          <div class="bento-card__body">
+            <p class="bento-card__category">Fresh Yam</p>
+            <h3>Freshly Frozen Pona Yam</h3>
+            <span class="bento-card__cta">Enquire <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <!-- Bento 4 -->
+        <a href="contact.html" class="bento-card reveal">
+          <picture>
+            <source srcset="images/pounded-yam.webp" type="image/webp" />
+            <img src="images/pounded-yam.jpg" alt="Pounded Yam" width="800" height="800" loading="lazy" decoding="async" />
+          </picture>
+          <div class="bento-card__body">
+            <p class="bento-card__category">Pounded Yam</p>
+            <h3>Pounded Yam</h3>
+            <span class="bento-card__cta">Enquire <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+      </div>
+
+      <div style="text-align:center; margin-top: 48px;">
+        <a href="products.html" class="btn btn-outline btn-magnetic">
+          View all products <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ STICKY STORY ════════════════════ -->
+  <section class="section sticky-story" aria-labelledby="story-heading">
+    <div class="container">
+      <div class="sticky-story__grid">
+
+        <div class="sticky-story__visual">
+          <img src="images/farm-photo.png" alt="Yam farm in Ghana" width="1400" height="1564" loading="lazy" decoding="async" />
+        </div>
+
+        <div class="sticky-story__text">
+
+          <article class="reveal">
+            <span class="eyebrow">Our roots</span>
+            <h2 id="story-heading">Sourced from the heart of Ghana.</h2>
+            <p>We work directly with trusted farmers in Ghana to source the finest yams. Every tuber is hand-picked, inspected, and prepared with care.</p>
+          </article>
+
+          <article class="reveal">
+            <span class="eyebrow">Our craft</span>
+            <h2>Pre-peeled. Pre-cut. Frozen at peak freshness.</h2>
+            <p>Skip the hours of prep. Our products go straight from freezer to cooker, with the same authentic flavour you'd expect from a fresh Pona yam.</p>
+          </article>
+
+          <article class="reveal">
+            <span class="eyebrow">Our promise</span>
+            <h2>Authentic West African flavour, delivered.</h2>
+            <p>Whether you're missing a taste of home or discovering African cuisine for the first time, Uncle Joe Foods is here for you.</p>
+            <a href="contact.html" class="btn btn-primary btn-magnetic" style="margin-top:1.4rem;">
+              Order now
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ CUSTOMER REVIEWS ════════════════════ -->
+  <section class="section section--dark" aria-labelledby="reviews-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="eyebrow">Customer Reviews</span>
+        <h2 id="reviews-heading">What Our Customers Say</h2>
+        <p>Real reviews from families, restaurants, and food businesses across the USA.</p>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card reveal" style="--r:-8;">
+          <div class="review-card__header">
+            <span class="review-card__product">Yam Fries 1kg</span>
+            <span class="review-card__stars">★★★★★</span>
+          </div>
+          <p class="review-card__text">"The yam fries taste just like home, crispy on the outside, soft inside. My whole family loves them. Will be ordering every month!"</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">A</div>
+            <div>
+              <p class="review-card__name">Abena K.</p>
+              <p class="review-card__verified">✓ Verified Customer, Dallas, TX</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal" style="--r:0;">
+          <div class="review-card__header">
+            <span class="review-card__product">Yam Slices 2.5kg</span>
+            <span class="review-card__stars">★★★★★</span>
+          </div>
+          <p class="review-card__text">"Finally found a supplier that delivers real Ghanaian yam consistently. The quality is excellent and delivery was fast. Highly recommend for restaurants!"</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">K</div>
+            <div>
+              <p class="review-card__name">Kwame O.</p>
+              <p class="review-card__verified">✓ Verified Customer, Houston, TX</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal" style="--r:8;">
+          <div class="review-card__header">
+            <span class="review-card__product">Pounded Yam</span>
+            <span class="review-card__stars">★★★★★</span>
+          </div>
+          <p class="review-card__text">"The pounded yam is smooth and authentic. It saves so much time. No pounding required! Uncle Joe Foods is now my go-to for all African food staples."</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">F</div>
+            <div>
+              <p class="review-card__name">Fatima D.</p>
+              <p class="review-card__verified">✓ Verified Customer, Atlanta, GA</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ CTA BANNER ════════════════════ -->
+  <section class="cta-banner" aria-label="Call to action">
+    <div class="container">
+      <h2>Ready to Order? We'd Love to Hear from You</h2>
+      <p>Contact us today to place your order or ask any questions about our products.</p>
+      <div class="cta-banner__actions">
+        <a href="contact.html" class="btn btn-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send an Enquiry
+        </a>
+        <a href="products.html" class="btn btn-outline-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg> Browse Products
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════ FOOTER ════════════════════ -->
+  <footer class="site-footer" aria-label="Site footer">
+
+    <!-- CTA strip -->
+    <div class="footer-cta">
+      <div class="container footer-cta__inner">
+        <div>
+          <p class="footer-cta__eyebrow">Get in touch</p>
+          <h2 class="footer-cta__title">Bring authentic Ghanaian yam<br/><em>to your table.</em></h2>
+        </div>
+        <a href="contact.html" class="btn btn-primary btn-magnetic">
+          Start a conversation
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="Uncle Joe Foods Home">
+            <picture>
+              <source srcset="images/logo-nav.webp" type="image/webp" />
+              <img src="images/logo-nav.jpg" alt="" width="80" height="96" loading="lazy" decoding="async" />
+            </picture>
+            <span>Uncle Joe Foods</span>
+          </a>
+          <p>Premium African yam products, naturally prepared and authentically West African. Delivered fresh to your door.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.258 5.63 5.906-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="partner.html">Partner</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Products -->
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Uncle Joe's Yam Fries</a></li>
+            <li><a href="products.html">Uncle Joe's Yam Slices</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            
+            <li><a href="tel:+19454076404">+1 945 407 6404</a></li>
+            <li><a href="contact.html">Send an Enquiry</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Uncle Joe Foods · JJFE Trading LLC. All rights reserved.</span>
+        <span>Made with care for West African food lovers.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

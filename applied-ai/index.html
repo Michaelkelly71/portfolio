@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Applied AI — Case Study · Michael Kelly Osei</title>
+<meta name="description" content="Agentic AI & LLM builds by Michael Kelly Osei — fraud-risk triage, RAG, and multi-agent workflows in Flowise.">
+<meta name="theme-color" content="#FBFBFD">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#FBFBFD;--paper2:#F2F2F6;--ink:#0B0B0E;--muted:#6B6B74;--faint:#9A9AA3;--line:#E6E6EC;--accent:#0A6CFF;--chip:#F0F0F4;
+    --sh:0 30px 70px -22px rgba(16,18,28,.25);--sans:"Inter",-apple-system,sans-serif;--mono:"JetBrains Mono",monospace;color-scheme:light}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}::selection{background:var(--ink);color:#fff}
+  .wrap{width:100%;max-width:980px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .back{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);padding:1.6rem 0;transition:gap .2s,color .2s}
+  .back:hover{gap:.8rem;color:var(--accent)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.03em;line-height:1.04;margin:1rem 0}
+  .lede{color:var(--muted);font-size:1.15rem;max-width:62ch}
+  .meta{margin:2rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.6rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  .meta b{color:var(--muted);font-weight:500;display:block;margin-bottom:.25rem}
+  .viz-wrap{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#101830,#1a2342);aspect-ratio:16/7;margin:0 0 3rem;overflow:hidden;box-shadow:var(--sh)}
+  .viz-wrap canvas{width:100%;height:100%;display:block}
+  h2{font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 1rem}
+  p.body{color:var(--muted);max-width:66ch;margin-bottom:1rem}
+  .hr{height:1px;background:var(--line);margin:3rem 0}
+  .builds{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}
+  .build{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+  .build .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .build h3{font-size:1.15rem;font-weight:700;margin:.4rem 0 .5rem}
+  .build p{color:var(--muted);font-size:.92rem}
+  .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:2rem}
+  .stack span{font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--chip);border-radius:7px;padding:.3rem .6rem}
+  .cta{margin:3rem 0 1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:980px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{border-top:1px solid var(--line);margin-top:3rem;padding:2rem 0 3rem;font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+  @media(max-width:680px){.builds{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Back to portfolio</a>
+  <span class="eyebrow">Case study · Applied AI</span>
+  <h1>Agentic &amp; retrieval-augmented AI</h1>
+  <p class="lede">Working AI prototypes built in Flowise — combining large language models with structured reasoning, retrieval, and human-in-the-loop review to make systems that are useful and accountable, not just clever.</p>
+  <div class="meta">
+    <span><b>Role</b> Design &amp; build</span>
+    <span><b>Tools</b> Flowise · LLMs · RAG</span>
+    <span><b>Year</b> 2025–2026</span>
+    <span><b>Field</b> Applied Machine Intelligence</span>
+  </div>
+
+  <div class="viz-wrap"><canvas id="viz" aria-hidden="true"></canvas></div>
+
+  <h2>Overview</h2>
+  <p class="body">Across these builds I focused on a recurring pattern: let an LLM do the language-heavy work — reading evidence, drafting, classifying — while structured logic and a person stay in control of the decision. Each workflow routes a task through specialised agents with clear hand-offs and a review step, so the output is traceable.</p>
+
+  <h2>Selected builds</h2>
+  <div class="builds">
+    <div class="build"><span class="k">LLM · Bayesian · Review</span><h3>Insurance Fraud-Risk Triage</h3><p>LLM evidence extraction feeds a Bayesian risk calculator and a risk-interpretation agent; cases are routed by risk level with a claims-officer review step.</p></div>
+    <div class="build"><span class="k">Retrieval-Augmented</span><h3>Course Document RAG Assistant</h3><p>A retrieval-augmented assistant that answers questions over course documents with grounded, source-linked responses.</p></div>
+    <div class="build"><span class="k">Multi-Agent · Routing</span><h3>E-commerce Ticketing Router</h3><p>An intake agent with conditional routing to billing or technical agents and a shared customer-response step.</p></div>
+    <div class="build"><span class="k">Workflow · Human approval</span><h3>Content Agents (v1 → v2)</h3><p>Topic-research, drafting and review agents with a human approval gate, then a rewrite agent and revision loop for iterative drafts.</p></div>
+  </div>
+
+  <div class="hr"></div>
+  <h2>Approach</h2>
+  <p class="body">I design each workflow around three questions: what should the model decide, what should stay deterministic, and where does a human sign off? Retrieval keeps answers grounded; routing keeps agents focused; and an explicit review step keeps the system honest. The result is AI that a team can actually trust in a process.</p>
+  <div class="stack"><span>LLMs</span><span>Multi-Agent Orchestration</span><span>RAG</span><span>Bayesian modelling</span><span>Flowise</span><span>Human-in-the-loop</span></div>
+
+  <div class="cta">
+    <a class="btn dark" href="../#contact">Discuss this work</a>
+    <a class="btn" href="../">All projects</a>
+  </div>
+</div>
+<footer class="wrap">© 2026 Michael Kelly Osei · Toronto, Canada</footer>
+<script>
+  (function(){var cv=document.getElementById('viz');if(!cv)return;var d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=r.width*d;cv.height=r.height*d;var x=cv.getContext('2d');x.scale(d,d);var w=r.width,h=r.height;
+    var n=[[.5,.22],[.2,.5],[.5,.5],[.8,.5],[.32,.8],[.68,.8]];x.lineWidth=1.3;
+    n.forEach(function(a,i){n.forEach(function(b,j){if(j>i){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.strokeStyle='rgba(120,170,255,.4)';x.stroke()}})});
+    n.forEach(function(p,i){x.beginPath();x.arc(p[0]*w,p[1]*h,i===0?11:7,0,7);x.fillStyle=i===0?'#53A0FF':'#8FC0FF';x.fill();x.strokeStyle='#101830';x.lineWidth=2.5;x.stroke()});
+  })();
+</script>
+</body>
+</html>

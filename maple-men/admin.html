@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Maple Men</title>
+    <link rel="icon" type="image/png" href="maplelogo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: #1a1a1a;
+            padding: 3rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .login-box img {
+            width: 80px;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-size: 0.875rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #8B0000;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #8B0000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #a00000;
+        }
+
+        .login-btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: #ff4444;
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .login-container.hidden {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111;
+            padding: 2rem 0;
+            border-right: 1px solid #222;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid #222;
+        }
+
+        .sidebar-logo img {
+            width: 50px;
+            border-radius: 10px;
+        }
+
+        .sidebar-logo span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #1a1a1a;
+            color: #fff;
+            border-left: 3px solid #8B0000;
+        }
+
+        .sidebar-nav a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .top-bar h1 {
+            font-size: 1.75rem;
+        }
+
+        .logout-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: #888;
+            border: 1px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #8B0000;
+            border-color: #8B0000;
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #222;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #8B0000;
+            transform: translateY(-2px);
+        }
+
+        .stat-card h3 {
+            color: #888;
+            font-size: 0.875rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8B0000;
+        }
+
+        .bookings-section {
+            background: #1a1a1a;
+            border-radius: 12px;
+            border: 1px solid #222;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #222;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: #888;
+            border: 1px solid #333;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: #8B0000;
+            border-color: #8B0000;
+            color: #fff;
+        }
+
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bookings-table th,
+        .bookings-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #222;
+        }
+
+        .bookings-table th {
+            color: #888;
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .bookings-table tr:hover {
+            background: #222;
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #f39c1220;
+            color: #f39c12;
+        }
+
+        .status-confirmed, .status-accepted {
+            background: #27ae6020;
+            color: #27ae60;
+        }
+
+        .status-completed {
+            background: #3498db20;
+            color: #3498db;
+        }
+
+        .status-cancelled {
+            background: #e74c3c20;
+            color: #e74c3c;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #333;
+        }
+
+        .action-btn svg {
+            width: 16px;
+            height: 16px;
+            color: #888;
+        }
+
+        .action-btn.view:hover {
+            background: #3498db;
+            border-color: #3498db;
+        }
+
+        .action-btn.edit:hover {
+            background: #f39c12;
+            border-color: #f39c12;
+        }
+
+        .action-btn.delete:hover {
+            background: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .action-btn:hover svg {
+            color: #fff;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #222;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-body .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .modal-body .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-size: 0.875rem;
+        }
+
+        .modal-body .form-group input[type="text"],
+        .modal-body .form-group input[type="url"],
+        .modal-body .form-group input[type="date"],
+        .modal-body .form-group input[type="time"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .modal-body .form-group input:focus {
+            outline: none;
+            border-color: #8B0000;
+        }
+
+        .modal-body .form-group input[type="date"],
+        .modal-body .form-group input[type="time"] {
+            cursor: pointer;
+        }
+
+        .modal-body .form-group input[type="date"]::-webkit-calendar-picker-indicator,
+        .modal-body .form-group input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            width: 140px;
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        .detail-value {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #222;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            border: 1px solid #333;
+            color: #888;
+        }
+
+        .modal-btn.secondary:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .modal-btn.primary {
+            background: #8B0000;
+            border: none;
+            color: #fff;
+        }
+
+        .modal-btn.primary:hover {
+            background: #a00000;
+        }
+
+        .modal-btn.danger {
+            background: #e74c3c;
+            border: none;
+            color: #fff;
+        }
+
+        .status-select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: #888;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #333;
+            border-top-color: #8B0000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Newsletter Section */
+        .subscribers-section {
+            display: none;
+        }
+
+        .subscribers-section.active {
+            display: block;
+        }
+
+        .bookings-view.hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                top: auto;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-top: 1px solid #222;
+                z-index: 1000;
+                display: flex;
+                padding: 0;
+            }
+
+            .sidebar-logo {
+                display: none;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                width: 100%;
+                padding: 0;
+                justify-content: space-around;
+            }
+
+            .sidebar-nav a {
+                flex-direction: column;
+                padding: 0.75rem 0.5rem;
+                font-size: 0.7rem;
+                gap: 0.25rem;
+                border-left: none !important;
+                text-align: center;
+            }
+
+            .sidebar-nav a.active {
+                border-left: none;
+                border-top: 2px solid #8B0000;
+            }
+
+            .sidebar-nav a span {
+                display: block;
+                font-size: 0.65rem;
+            }
+
+            .sidebar-nav a svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                margin-bottom: 80px;
+                padding: 1rem;
+            }
+
+            .top-bar {
+                flex-direction: row;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .top-bar h1 {
+                font-size: 1.25rem;
+            }
+
+            .logout-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .stat-card {
+                padding: 1rem;
+            }
+
+            .stat-card .number {
+                font-size: 1.75rem;
+            }
+
+            .stat-card h3 {
+                font-size: 0.75rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .filter-tabs {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .filter-tab {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .bookings-table {
+                display: block;
+                overflow-x: auto;
+                font-size: 0.8rem;
+            }
+
+            .bookings-table th,
+            .bookings-table td {
+                padding: 0.75rem 0.5rem;
+                white-space: nowrap;
+            }
+
+            .action-btn {
+                padding: 0.4rem;
+            }
+
+            .action-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            /* Modal mobile styles */
+            .modal {
+                width: 95%;
+                max-width: none;
+                margin: 1rem;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-header {
+                padding: 1rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .modal-body {
+                padding: 1rem;
+            }
+
+            .modal-footer {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .modal-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body .form-group input {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+        }
+
+        /* Tours Section */
+        .tours-section {
+            display: none;
+        }
+
+        .tours-section.active {
+            display: block;
+        }
+
+        #tourForm .form-group {
+            margin-bottom: 1rem;
+        }
+
+        #tourForm input[type="text"],
+        #tourForm input[type="date"],
+        #tourForm input[type="time"],
+        #tourForm input[type="url"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        #tourForm input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        #tourForm label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <img src="maplelogo.png" alt="Maple Men">
+            <h1>Admin Login</h1>
+            <p>Sign in to manage bookings</p>
+            <div class="error-message" id="loginError"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="admin@maplemen.ca">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="maplelogo.png" alt="Maple Men">
+                <span>Maple Men</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" data-view="bookings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Bookings</span>
+                </a>
+                <a href="#" data-view="tours">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Tours/Shows</span>
+                </a>
+                <a href="#" data-view="subscribers">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Subscribers</span>
+                </a>
+                <a href="index.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>View Site</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1>Dashboard</h1>
+                <button class="logout-btn" id="logoutBtn">Sign Out</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" onclick="showView('bookingsView'); setTimeout(() => document.querySelector('[data-filter=all]').click(), 100);" style="cursor: pointer;">
+                    <h3>Total Bookings</h3>
+                    <div class="number" id="totalBookings">0</div>
+                </div>
+                <div class="stat-card" onclick="showView('toursView')" style="cursor: pointer;">
+                    <h3>Confirmed</h3>
+                    <div class="number" id="confirmedBookings">0</div>
+                </div>
+                <div class="stat-card" onclick="showView('bookingsView'); setTimeout(() => document.querySelector('[data-filter=pending]').click(), 100);" style="cursor: pointer;">
+                    <h3>Pending</h3>
+                    <div class="number" id="pendingBookings">0</div>
+                </div>
+                <div class="stat-card" onclick="showView('subscribersView')" style="cursor: pointer;">
+                    <h3>Subscribers</h3>
+                    <div class="number" id="totalSubscribers">0</div>
+                </div>
+            </div>
+
+            <!-- Bookings View -->
+            <div class="bookings-view" id="bookingsView">
+                <div class="bookings-section">
+                    <div class="section-header">
+                        <h2>Recent Bookings</h2>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All</button>
+                            <button class="filter-tab" data-filter="pending">Pending</button>
+                            <button class="filter-tab" data-filter="accepted">Accepted</button>
+                            <button class="filter-tab" data-filter="completed">Completed</button>
+                            <button class="filter-tab" data-filter="cancelled">Cancelled</button>
+                        </div>
+                    </div>
+                    <div id="bookingsTableContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading bookings...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscribers View -->
+            <div class="subscribers-section" id="subscribersView">
+                <div class="bookings-section">
+                    <div class="section-header">
+                        <h2>Newsletter Subscribers</h2>
+                    </div>
+                    <div id="subscribersTableContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading subscribers...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tours View -->
+            <div class="tours-section" id="toursView">
+                <div class="bookings-section">
+                    <div class="section-header">
+                        <h2>Tours & Shows</h2>
+                        <button class="modal-btn primary" onclick="openAddTourModal()">+ Add Show</button>
+                    </div>
+                    <div id="toursTableContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading tours...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Booking Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Booking Details</h2>
+                <button class="modal-close" onclick="closeModal('viewModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="viewModalBody">
+                <!-- Filled dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Booking Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Update Booking</h2>
+                <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Booking Status</label>
+                    <select class="status-select" id="editStatus" onchange="toggleVenueFields()">
+                        <option value="pending">Pending</option>
+                        <option value="accepted">Confirmed (Show on Website)</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div id="venueFieldsContainer" style="display: none;">
+                    <p style="color: #888; font-size: 0.875rem; margin-bottom: 1rem; padding: 0.75rem; background: #1a1a1a; border-radius: 8px; border-left: 3px solid #8B0000;">
+                        Fill in venue details below to display this booking on the website's Tour Dates section.
+                    </p>
+                    <div class="form-group">
+                        <label>Venue Name</label>
+                        <input type="text" id="editVenue" placeholder="e.g., Heritage Ghanaian SDA Church">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="editLocation" placeholder="e.g., North York, Toronto">
+                    </div>
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <select id="editEventType" class="status-select">
+                            <option value="">Select event type...</option>
+                            <option value="Concert">Concert</option>
+                            <option value="Worship Night">Worship Night</option>
+                            <option value="Church Service">Church Service</option>
+                            <option value="Private Event">Private Event</option>
+                            <option value="Corporate Event">Corporate Event</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Festival">Festival</option>
+                            <option value="Charity Event">Charity Event</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="editDateTime" style="cursor: pointer; width: 100%; padding: 0.75rem; background: #0a0a0a; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 1rem; box-sizing: border-box;">
+                    </div>
+                    <div class="form-group">
+                        <label>Google Maps Link (optional)</label>
+                        <input type="url" id="editMapLink" placeholder="https://www.google.com/maps/...">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal('editModal')">Cancel</button>
+                <button class="modal-btn primary" id="saveStatusBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Delete Booking</h2>
+                <button class="modal-close" onclick="closeModal('deleteModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this booking? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal('deleteModal')">Cancel</button>
+                <button class="modal-btn danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Tour Modal -->
+    <div class="modal-overlay" id="tourModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="tourModalTitle">Add New Show</h2>
+                <button class="modal-close" onclick="closeModal('tourModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="tourForm">
+                    <div class="form-group">
+                        <label>Venue Name</label>
+                        <input type="text" id="tourVenue" required placeholder="e.g., Heritage Ghanaian SDA Church">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="tourLocation" required placeholder="e.g., North York, Toronto">
+                    </div>
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <select id="tourEventType" class="status-select" required>
+                            <option value="">Select event type...</option>
+                            <option value="Concert">Concert</option>
+                            <option value="Worship Night">Worship Night</option>
+                            <option value="Church Service">Church Service</option>
+                            <option value="Private Event">Private Event</option>
+                            <option value="Corporate Event">Corporate Event</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Festival">Festival</option>
+                            <option value="Charity Event">Charity Event</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="tourDateTime" required style="cursor: pointer; width: 100%; padding: 0.75rem; background: #0a0a0a; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 1rem; box-sizing: border-box;">
+                    </div>
+                    <div class="form-group">
+                        <label>Google Maps Link (optional)</label>
+                        <input type="url" id="tourMapLink" placeholder="https://www.google.com/maps/...">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal('tourModal')">Cancel</button>
+                <button class="modal-btn primary" id="saveTourBtn">Save Show</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Tour Modal -->
+    <div class="modal-overlay" id="deleteTourModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Delete Show</h2>
+                <button class="modal-close" onclick="closeModal('deleteTourModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this show? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeModal('deleteTourModal')">Cancel</button>
+                <button class="modal-btn danger" id="confirmDeleteTourBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, addDoc, query, orderBy, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXYQw8Ui7oTovXqxxxPmNaMxzWu0prfYE",
+            authDomain: "maple-men.firebaseapp.com",
+            projectId: "maple-men",
+            storageBucket: "maple-men.firebasestorage.app",
+            messagingSenderId: "341026231160",
+            appId: "1:341026231160:web:99d041b815a18058e46e8d"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // DOM Elements
+        const loginContainer = document.getElementById('loginContainer');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        let currentBookingId = null;
+        let currentFilter = 'all';
+        let allBookings = [];
+        let allTours = [];
+        let currentTourId = null;
+        let editingTour = false;
+
+        // Auth State Observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginContainer.classList.add('hidden');
+                dashboard.classList.add('active');
+                loadBookings();
+                loadSubscribers();
+                loadTours();
+            } else {
+                loginContainer.classList.remove('hidden');
+                dashboard.classList.remove('active');
+            }
+        });
+
+        // Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            loginError.style.display = 'none';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                loginError.textContent = 'Invalid email or password';
+                loginError.style.display = 'block';
+            }
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = 'Sign In';
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth);
+        });
+
+        // Load Bookings with real-time updates
+        function loadBookings() {
+            const bookingsRef = collection(db, 'bookings');
+            const q = query(bookingsRef, orderBy('createdAt', 'desc'));
+
+            onSnapshot(q, (snapshot) => {
+                allBookings = [];
+                snapshot.forEach((doc) => {
+                    allBookings.push({ id: doc.id, ...doc.data() });
+                });
+                updateStats();
+                renderBookings();
+            }, (error) => {
+                console.error('Error loading bookings:', error);
+                document.getElementById('bookingsTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <p>Error loading bookings. Please check your Firebase configuration.</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Load Subscribers
+        function loadSubscribers() {
+            const subscribersRef = collection(db, 'subscribers');
+            const q = query(subscribersRef, orderBy('subscribedAt', 'desc'));
+
+            onSnapshot(q, (snapshot) => {
+                const subscribers = [];
+                snapshot.forEach((doc) => {
+                    subscribers.push({ id: doc.id, ...doc.data() });
+                });
+                document.getElementById('totalSubscribers').textContent = subscribers.length;
+                renderSubscribers(subscribers);
+            });
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalBookings').textContent = allBookings.length;
+            document.getElementById('pendingBookings').textContent = allBookings.filter(b => b.status === 'pending').length;
+            document.getElementById('confirmedBookings').textContent = allBookings.filter(b => b.status === 'accepted').length;
+        }
+
+        // Render Bookings Table
+        function renderBookings() {
+            const filtered = currentFilter === 'all' 
+                ? allBookings 
+                : allBookings.filter(b => b.status === currentFilter);
+
+            if (filtered.length === 0) {
+                document.getElementById('bookingsTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <p>No bookings found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Event</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            filtered.forEach(booking => {
+                // Handle date - could be dateTime (user booking) or eventDate (admin booking)
+                let displayDate = 'N/A';
+                if (booking.dateTime) {
+                    displayDate = new Date(booking.dateTime).toLocaleDateString();
+                } else if (booking.eventDate) {
+                    const parts = booking.eventDate.split('-');
+                    if (parts.length === 3) {
+                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        displayDate = `${months[parseInt(parts[1])-1]} ${parseInt(parts[2])}, ${parts[0]}`;
+                    }
+                }
+                
+                // For admin bookings, use venue field; show source indicator
+                const isAdminBooking = booking.source === 'admin';
+                const displayName = booking.name || (isAdminBooking ? 'Admin Entry' : 'N/A');
+                const displayEvent = booking.eventType || booking.eventName || (isAdminBooking ? 'Show' : 'N/A');
+                
+                html += `
+                    <tr>
+                        <td>${displayName}</td>
+                        <td>${displayEvent}</td>
+                        <td>${displayDate}</td>
+                        <td>${booking.venue || 'N/A'}</td>
+                        <td><span class="status-badge status-${booking.status || 'pending'}">${booking.status || 'pending'}</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn view" onclick="viewBooking('${booking.id}')" title="View">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                                <button class="action-btn edit" onclick="editBooking('${booking.id}')" title="Edit">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteBooking('${booking.id}')" title="Delete">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('bookingsTableContainer').innerHTML = html;
+        }
+
+        // Render Subscribers Table
+        function renderSubscribers(subscribers) {
+            if (subscribers.length === 0) {
+                document.getElementById('subscribersTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                        <p>No subscribers yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Subscribed On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            subscribers.forEach(sub => {
+                const date = sub.subscribedAt ? new Date(sub.subscribedAt.toDate()).toLocaleDateString() : 'N/A';
+                html += `
+                    <tr>
+                        <td>${sub.email}</td>
+                        <td>${date}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn delete" onclick="deleteSubscriber('${sub.id}')" title="Delete">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('subscribersTableContainer').innerHTML = html;
+        }
+
+        // View Booking
+        window.viewBooking = function(id) {
+            const booking = allBookings.find(b => b.id === id);
+            if (!booking) return;
+
+            const date = booking.dateTime ? new Date(booking.dateTime).toLocaleString() : 'N/A';
+            const createdAt = booking.createdAt ? new Date(booking.createdAt.toDate()).toLocaleString() : 'N/A';
+
+            document.getElementById('viewModalBody').innerHTML = `
+                <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">${booking.name || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">${booking.email || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Event Type</span><span class="detail-value">${booking.eventType || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Date & Time</span><span class="detail-value">${date}</span></div>
+                <div class="detail-row"><span class="detail-label">Venue</span><span class="detail-value">${booking.venue || 'N/A'}</span></div>
+                <div class="detail-row"><span class="detail-label">Message</span><span class="detail-value">${booking.message || 'No message'}</span></div>
+                <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value"><span class="status-badge status-${booking.status || 'pending'}">${booking.status || 'pending'}</span></span></div>
+                <div class="detail-row"><span class="detail-label">Submitted</span><span class="detail-value">${createdAt}</span></div>
+            `;
+            document.getElementById('viewModal').classList.add('active');
+        };
+
+        // Toggle venue fields based on status
+        window.toggleVenueFields = function() {
+            const status = document.getElementById('editStatus').value;
+            const venueFields = document.getElementById('venueFieldsContainer');
+            if (status === 'accepted') {
+                venueFields.style.display = 'block';
+            } else {
+                venueFields.style.display = 'none';
+            }
+        };
+
+        // Edit Booking
+        window.editBooking = function(id) {
+            currentBookingId = id;
+            const booking = allBookings.find(b => b.id === id);
+            if (!booking) return;
+
+            document.getElementById('editStatus').value = booking.status || 'pending';
+            document.getElementById('editVenue').value = booking.venue || '';
+            document.getElementById('editLocation').value = booking.location || '';
+            document.getElementById('editEventType').value = booking.eventType || '';
+            
+            // Combine date and time for datetime-local input
+            let dateTimeValue = '';
+            if (booking.dateTime) {
+                dateTimeValue = booking.dateTime;
+            } else if (booking.eventDate) {
+                dateTimeValue = booking.eventDate + (booking.eventTime ? 'T' + booking.eventTime : 'T00:00');
+            } else {
+                dateTimeValue = getCurrentDateTime();
+            }
+            document.getElementById('editDateTime').value = dateTimeValue;
+            document.getElementById('editMapLink').value = booking.mapLink || '';
+            
+            toggleVenueFields();
+            document.getElementById('editModal').classList.add('active');
+        };
+
+        // Save Status
+        document.getElementById('saveStatusBtn').addEventListener('click', async () => {
+            if (!currentBookingId) return;
+
+            const newStatus = document.getElementById('editStatus').value;
+            const updateData = {
+                status: newStatus,
+                updatedAt: serverTimestamp()
+            };
+
+            // If accepted, include venue details for website display
+            if (newStatus === 'accepted') {
+                const dateTimeValue = document.getElementById('editDateTime').value;
+                updateData.venue = document.getElementById('editVenue').value;
+                updateData.location = document.getElementById('editLocation').value;
+                updateData.eventType = document.getElementById('editEventType').value;
+                updateData.dateTime = dateTimeValue;
+                // Also save separate fields for compatibility
+                if (dateTimeValue) {
+                    updateData.eventDate = dateTimeValue.split('T')[0];
+                    updateData.eventTime = dateTimeValue.split('T')[1] || '';
+                }
+                updateData.mapLink = document.getElementById('editMapLink').value;
+                updateData.visible = true;
+            }
+
+            try {
+                await updateDoc(doc(db, 'bookings', currentBookingId), updateData);
+                closeModal('editModal');
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Failed to update status');
+            }
+        });
+
+        // Delete Booking
+        window.deleteBooking = function(id) {
+            currentBookingId = id;
+            document.getElementById('deleteModal').classList.add('active');
+        };
+
+        // Confirm Delete
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+            if (!currentBookingId) return;
+
+            try {
+                await deleteDoc(doc(db, 'bookings', currentBookingId));
+                closeModal('deleteModal');
+            } catch (error) {
+                console.error('Error deleting booking:', error);
+                alert('Failed to delete booking');
+            }
+        });
+
+        // Delete Subscriber
+        window.deleteSubscriber = async function(id) {
+            if (confirm('Delete this subscriber?')) {
+                try {
+                    await deleteDoc(doc(db, 'subscribers', id));
+                } catch (error) {
+                    console.error('Error deleting subscriber:', error);
+                    alert('Failed to delete subscriber');
+                }
+            }
+        };
+
+        // Close Modal
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            currentBookingId = null;
+            currentTourId = null;
+            editingTour = false;
+        };
+
+        // Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderBookings();
+            });
+        });
+
+        // Show View function (for stat card clicks)
+        window.showView = function(viewId) {
+            // Update sidebar nav active state
+            document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+            if (viewId === 'bookingsView') {
+                document.querySelector('.sidebar-nav a[data-view="bookings"]').classList.add('active');
+            } else if (viewId === 'subscribersView') {
+                document.querySelector('.sidebar-nav a[data-view="subscribers"]').classList.add('active');
+            } else if (viewId === 'toursView') {
+                document.querySelector('.sidebar-nav a[data-view="tours"]').classList.add('active');
+            }
+
+            // Hide all views
+            document.getElementById('bookingsView').classList.add('hidden');
+            document.getElementById('subscribersView').classList.remove('active');
+            document.getElementById('toursView').classList.remove('active');
+            
+            // Show selected view
+            if (viewId === 'bookingsView') {
+                document.getElementById('bookingsView').classList.remove('hidden');
+            } else if (viewId === 'subscribersView') {
+                document.getElementById('subscribersView').classList.add('active');
+            } else if (viewId === 'toursView') {
+                document.getElementById('toursView').classList.add('active');
+            }
+        };
+
+        // Sidebar Navigation
+        document.querySelectorAll('.sidebar-nav a[data-view]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                const view = this.dataset.view;
+                document.getElementById('bookingsView').classList.add('hidden');
+                document.getElementById('subscribersView').classList.remove('active');
+                document.getElementById('toursView').classList.remove('active');
+                
+                if (view === 'bookings') {
+                    document.getElementById('bookingsView').classList.remove('hidden');
+                } else if (view === 'subscribers') {
+                    document.getElementById('subscribersView').classList.add('active');
+                } else if (view === 'tours') {
+                    document.getElementById('toursView').classList.add('active');
+                }
+            });
+        });
+
+        // Load Tours (from bookings with accepted status)
+        function loadTours() {
+            const bookingsRef = collection(db, 'bookings');
+            // Use simple query without orderBy to avoid index requirement
+            const q = query(bookingsRef, where('status', '==', 'accepted'));
+
+            onSnapshot(q, (snapshot) => {
+                allTours = [];
+                snapshot.forEach((doc) => {
+                    allTours.push({ id: doc.id, ...doc.data() });
+                });
+                // Sort client-side by date
+                allTours.sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
+                renderTours();
+            }, (error) => {
+                console.error('Error loading tours:', error);
+                document.getElementById('toursTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <p>Error loading tours. Please check your Firebase configuration.</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Render Tours Table
+        function renderTours() {
+            if (allTours.length === 0) {
+                document.getElementById('toursTableContainer').innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <p>No shows added yet. Click "+ Add Show" to create one.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Venue</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Visible</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            allTours.forEach(tour => {
+                // Parse date without timezone issues
+                let date = 'N/A';
+                if (tour.eventDate) {
+                    const parts = tour.eventDate.split('-');
+                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    date = `${months[parseInt(parts[1])-1]} ${parseInt(parts[2])}, ${parts[0]}`;
+                }
+                html += `
+                    <tr>
+                        <td>${tour.venue || 'N/A'}</td>
+                        <td>${tour.location || 'N/A'}</td>
+                        <td>${date}</td>
+                        <td>${tour.eventTime || 'N/A'}</td>
+                        <td><span class="status-badge ${tour.visible ? 'status-confirmed' : 'status-cancelled'}">${tour.visible ? 'Yes' : 'No'}</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn edit" onclick="editTour('${tour.id}')" title="Edit">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteTour('${tour.id}')" title="Delete">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('toursTableContainer').innerHTML = html;
+        }
+
+        // Helper function to get current datetime in local format
+        function getCurrentDateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        // Open Add Tour Modal
+        window.openAddTourModal = function() {
+            editingTour = false;
+            currentTourId = null;
+            document.getElementById('tourModalTitle').textContent = 'Add New Show';
+            document.getElementById('tourForm').reset();
+            document.getElementById('tourDateTime').value = getCurrentDateTime();
+            document.getElementById('tourModal').classList.add('active');
+        };
+
+        // Edit Tour
+        window.editTour = function(id) {
+            const tour = allTours.find(t => t.id === id);
+            if (!tour) return;
+
+            editingTour = true;
+            currentTourId = id;
+            document.getElementById('tourModalTitle').textContent = 'Edit Show';
+            document.getElementById('tourVenue').value = tour.venue || '';
+            document.getElementById('tourLocation').value = tour.location || '';
+            document.getElementById('tourEventType').value = tour.eventType || tour.eventName || '';
+            
+            // Combine date and time for datetime-local input
+            let dateTimeValue = '';
+            if (tour.dateTime) {
+                dateTimeValue = tour.dateTime;
+            } else if (tour.eventDate) {
+                dateTimeValue = tour.eventDate + (tour.eventTime ? 'T' + tour.eventTime : 'T00:00');
+            }
+            document.getElementById('tourDateTime').value = dateTimeValue;
+            document.getElementById('tourMapLink').value = tour.mapLink || '';
+            document.getElementById('tourModal').classList.add('active');
+        };
+
+        // Save Tour (saves to bookings collection)
+        document.getElementById('saveTourBtn').addEventListener('click', async () => {
+            const dateTimeValue = document.getElementById('tourDateTime').value;
+            const bookingData = {
+                venue: document.getElementById('tourVenue').value,
+                location: document.getElementById('tourLocation').value,
+                eventType: document.getElementById('tourEventType').value,
+                dateTime: dateTimeValue,
+                // Also save separate fields for compatibility
+                eventDate: dateTimeValue ? dateTimeValue.split('T')[0] : '',
+                eventTime: dateTimeValue ? dateTimeValue.split('T')[1] || '' : '',
+                mapLink: document.getElementById('tourMapLink').value || '',
+                visible: true,
+                status: 'accepted',
+                source: 'admin',
+                updatedAt: serverTimestamp()
+            };
+
+            try {
+                if (editingTour && currentTourId) {
+                    await updateDoc(doc(db, 'bookings', currentTourId), bookingData);
+                } else {
+                    bookingData.createdAt = serverTimestamp();
+                    await addDoc(collection(db, 'bookings'), bookingData);
+                }
+                closeModal('tourModal');
+            } catch (error) {
+                console.error('Error saving show:', error);
+                alert('Failed to save show');
+            }
+        });
+
+        // Delete Tour
+        window.deleteTour = function(id) {
+            currentTourId = id;
+            document.getElementById('deleteTourModal').classList.add('active');
+        };
+
+        // Confirm Delete Tour
+        document.getElementById('confirmDeleteTourBtn').addEventListener('click', async () => {
+            if (!currentTourId) return;
+
+            try {
+                await deleteDoc(doc(db, 'bookings', currentTourId));
+                closeModal('deleteTourModal');
+            } catch (error) {
+                console.error('Error deleting show:', error);
+                alert('Failed to delete show');
+            }
+        });
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    currentTourId = null;
+                    editingTour = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
