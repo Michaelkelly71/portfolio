@@ -1,0 +1,301 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Michael Kelly Osei</title>
+<style>
+  /* Layout: single column, generous rhythm; hero network motif, mono eyebrows, teal accent on cool paper */
+  :root {
+    --paper: #F3F5F7;
+    --surface: #FFFFFF;
+    --ink: #121820;
+    --muted: #5A6672;
+    --accent: #0E8F7E;
+    --accent-2: #D98A2B;
+    --line: #E1E6EB;
+    --ring: rgba(14,143,126,.28);
+    --shadow: 0 1px 2px rgba(18,24,32,.04), 0 8px 28px rgba(18,24,32,.06);
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0D1216; --surface: #141C22; --ink: #EAEFF2; --muted: #96A3AD;
+      --accent: #2EC7AF; --accent-2: #E9B15E; --line: #222C33; --ring: rgba(46,199,175,.30);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0D1216; --surface: #141C22; --ink: #EAEFF2; --muted: #96A3AD;
+    --accent: #2EC7AF; --accent-2: #E9B15E; --line: #222C33; --ring: rgba(46,199,175,.30);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35); color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; letter-spacing: -0.01em; margin: 0; }
+  a { color: inherit; }
+  .eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); padding-bottom: 3.2rem; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-name { font-size: clamp(2.3rem, 7vw, 3.9rem); line-height: 1.02; }
+  .hero-role { margin-top: .5rem; font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--accent); font-family: var(--font-display); font-weight: 500; }
+  .hero-tag { margin-top: 1rem; max-width: 60ch; color: var(--muted); font-size: 1.02rem; }
+  .meta { margin-top: 1.3rem; display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+  .meta span { display: inline-flex; align-items: center; gap: .4rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .cta { margin-top: 1.7rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .62rem 1rem; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .9rem; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  :root[data-theme="dark"] .btn.primary, :root:not([data-theme="light"]) .btn.primary { color: #06120F; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #06120F; } }
+
+  /* SECTIONS */
+  section { padding-block: 3rem; }
+  .sec-head { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.5rem; }
+  .sec-head h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+  .sec-num { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+  .lead { max-width: 65ch; color: var(--muted); font-size: 1.05rem; }
+
+  /* SKILLS */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; box-shadow: var(--shadow); min-width: 0; }
+  .skill-card h3 { font-size: .78rem; font-family: var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip { font-size: .83rem; padding: .28rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+
+  /* PROJECTS */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+  .project { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem; box-shadow: var(--shadow); min-width: 0; transition: transform .15s, border-color .15s; }
+  .project:hover { transform: translateY(-2px); border-color: var(--ring); }
+  .project .kicker { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-2); }
+  .project h3 { font-size: 1.18rem; margin: .4rem 0 .5rem; }
+  .project p { color: var(--muted); font-size: .94rem; margin: 0 0 1rem; }
+  .project .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
+  .tag { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: .18rem .45rem; }
+  .project .link { margin-top: 1rem; font-size: .86rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+  .project .link:hover { gap: .55rem; }
+  .project .link[aria-disabled="true"] { color: var(--muted); }
+
+  /* TIMELINE */
+  .timeline { display: grid; gap: .2rem; }
+  .row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .when { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); padding-top: .15rem; }
+  .row h3 { font-size: 1.02rem; }
+  .row .where { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: .2rem; } }
+
+  /* CONTACT */
+  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+  .contact h2 { font-size: 1.4rem; }
+  .contact p { color: var(--muted); margin: .3rem 0 0; }
+  .email-row { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; font-family: var(--font-mono); font-size: .9rem; }
+  .email-row code { background: color-mix(in srgb, var(--accent) 8%, transparent); padding: .3rem .55rem; border-radius: 7px; border: 1px solid var(--line); }
+  .copy { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 7px; padding: .3rem .6rem; font-size: .8rem; font-family: var(--font-mono); }
+  .copy:hover { border-color: var(--accent); }
+  .social { display: flex; gap: .6rem; }
+
+  footer { padding-block: 2.2rem 3rem; color: var(--muted); font-size: .8rem; font-family: var(--font-mono); text-align: center; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Data &amp; AI · Toronto, Canada</p>
+    <h1 class="hero-name">Michael Kelly&nbsp;Osei</h1>
+    <p class="hero-role">Data Scientist &amp; Applied-AI Engineer</p>
+    <p class="hero-tag">I turn data into decisions and build practical AI — from machine-learning models to multi-agent and retrieval-augmented systems. Currently completing an MPS in Data Analytics (Applied Machine Intelligence) at Northeastern University.</p>
+    <div class="meta">
+      <span><span class="dot"></span> Brampton · Greater Toronto Area</span>
+      <span>Authorized to work in Canada</span>
+      <span>Open to data &amp; AI roles</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Michaelkelly71" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#projects">View projects</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+    <p class="lead">I'm a data and AI practitioner with a computer-science foundation and several years teaching programming, AI and computer vision. My graduate work and projects span the full analytics cycle in Python and SQL, classical machine learning (KNN, LSTM, recommender systems), and hands-on applied-AI builds — Bayesian risk models, retrieval-augmented assistants, and multi-agent workflows. I like problems where careful modelling meets clear communication.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>AI &amp; Machine Learning</h3>
+        <div class="chips"><span class="chip">LLMs &amp; NLP</span><span class="chip">Multi-Agent (Flowise)</span><span class="chip">RAG</span><span class="chip">Deep Learning</span><span class="chip">KNN · LSTM</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Data</h3>
+        <div class="chips"><span class="chip">Data Analytics</span><span class="chip">Applied Statistics</span><span class="chip">Recommender Systems</span><span class="chip">Modelling &amp; Evaluation</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Web &amp; Tools</h3>
+        <div class="chips"><span class="chip">HTML / CSS</span><span class="chip">React</span><span class="chip">Git</span><span class="chip">Firebase</span><span class="chip">Moodle · Joomla</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Featured projects</h2></div>
+    <div class="projects">
+
+      <article class="project">
+        <span class="kicker">Web · Live build</span>
+        <h3>Uncle Joe Foods</h3>
+        <p>A multi-page brand website for a food company — home, products, gallery, partnership and contact pages — designed and built from scratch in HTML, CSS and JavaScript.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <a class="link" href="https://github.com/Michaelkelly71/UncleJoeFoods" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="project">
+        <span class="kicker">LLMs · Agents</span>
+        <h3>Applied AI — Agentic Workflows</h3>
+        <p>A portfolio of Flowise builds: a Bayesian insurance fraud-risk triage pairing LLM evidence extraction with a Bayesian risk model and a human-review step, a document RAG assistant, and a multi-agent e-commerce ticketing router.</p>
+        <div class="tags"><span class="tag">LLMs</span><span class="tag">Multi-Agent</span><span class="tag">RAG</span><span class="tag">Flowise</span></div>
+        <a class="link" href="https://github.com/Michaelkelly71/Applied-Artificial-Intelligence" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="project">
+        <span class="kicker">Data · R</span>
+        <h3>Migration Analysis</h3>
+        <p>An analysis in R exploring the why, when and where of human migration — turning raw migration data into clear, communicable insight on movement patterns.</p>
+        <div class="tags"><span class="tag">R</span><span class="tag">Data Analysis</span><span class="tag">Visualization</span></div>
+        <a class="link" href="https://github.com/Michaelkelly71/Migration_Analysis_NU" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="project">
+        <span class="kicker">Research · ML</span>
+        <h3>Next-Basket Recommender</h3>
+        <p>Undergraduate research: a heterogeneous KNN + LSTM recommender that models short- and long-term customer preferences across heterogeneous relations to predict the next basket of items.</p>
+        <div class="tags"><span class="tag">KNN</span><span class="tag">LSTM</span><span class="tag">Recommenders</span></div>
+        <a class="link" href="https://github.com/Michaelkelly71" target="_blank" rel="noopener">More on GitHub →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Experience &amp; education</h2></div>
+    <div class="timeline">
+      <div class="row"><div class="when">2025 — now</div><div><h3>MPS, Data Analytics — Applied Machine Intelligence</h3><div class="where">Northeastern University, Toronto · expected 2027</div></div></div>
+      <div class="row"><div class="when">2024 — 2025</div><div><h3>Faculty Assistant, Computer Science &amp; Engineering</h3><div class="where">Academic City University College, Accra — taught C++ / OOP, guided and assessed students</div></div></div>
+      <div class="row"><div class="when">2023</div><div><h3>Research Assistant, Dept. of Computer Science</h3><div class="where">Valley View University — ML / computer-vision research and model review</div></div></div>
+      <div class="row"><div class="when">2022 — 2023</div><div><h3>Teaching Assistant (National Service)</h3><div class="where">Valley View University — taught C++, Java, AI &amp; computer vision to 5–100 students</div></div></div>
+      <div class="row"><div class="when">2018 — 2022</div><div><h3>BSc Computer Science · GPA 3.52 / 4.00</h3><div class="where">Valley View University, Accra — Second Class Upper Division</div></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Open to data scientist, ML and applied-AI roles across Canada.</p>
+        <div class="email-row">
+          <code id="email">michaelkellyosei@gmail.com</code>
+          <button class="copy" id="copyBtn" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="social">
+        <a class="btn" href="https://www.linkedin.com/in/michael-kelly-osei" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Michaelkelly71" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Michael Kelly Osei · Built in Toronto</footer>
+
+<script>
+  // Copy email (clipboard API with select-fallback)
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = document.getElementById('email').textContent.trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () {
+          var r = document.createRange(); r.selectNode(document.getElementById('email'));
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done();
+        });
+      } catch (e) {
+        var r = document.createRange(); r.selectNode(document.getElementById('email'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done();
+      }
+    });
+  })();
+
+  // Ambient node-network in the hero (data/agents motif); static if reduced-motion
+  (function () {
+    var canvas = document.getElementById('net');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var host = canvas.parentElement, nodes = [], raf = null, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    function accent() {
+      var c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      return c || '#0E8F7E';
+    }
+    function size() {
+      var w = host.clientWidth, h = host.clientHeight;
+      canvas.width = w * DPR; canvas.height = h * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var count = Math.max(14, Math.min(40, Math.floor(w / 42)));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+      }
+    }
+    function draw() {
+      var w = host.clientWidth, h = host.clientHeight, col = accent();
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!reduce) { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > w) n.vx *= -1; if (n.y < 0 || n.y > h) n.vy *= -1; }
+        for (var j = i + 1; j < nodes.length; j++) {
+          var m = nodes[j], dx = n.x - m.x, dy = n.y - m.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 120) {
+            ctx.globalAlpha = (1 - d / 120) * .5;
+            ctx.strokeStyle = col; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = .9;
+      for (var k = 0; k < nodes.length; k++) {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(nodes[k].x, nodes[k].y, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduce) raf = requestAnimationFrame(draw);
+    }
+    size(); draw();
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (raf) cancelAnimationFrame(raf); size(); draw(); }, 200); });
+  })();
+</script>
